@@ -19,5 +19,12 @@ export default defineConfig([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+    rules: {
+      // Allow exports alongside components in shadcn/ui files
+      'react-refresh/only-export-components': [
+        'warn',
+        { allowExportNames: ['buttonVariants', 'cardVariants', 'inputVariants'] },
+      ],
+    },
   },
 ])
