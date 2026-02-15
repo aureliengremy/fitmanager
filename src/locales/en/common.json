@@ -1,0 +1,458 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "clients": "Clients",
+    "programs": "Programs",
+    "exercises": "Exercises",
+    "settings": "Settings",
+    "today": "Today",
+    "program": "Program",
+    "history": "History",
+    "logout": "Logout"
+  },
+  "actions": {
+    "save": "Save",
+    "saveChanges": "Save Changes",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "back": "Back",
+    "continue": "Continue",
+    "getStarted": "Get Started",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "retry": "Retry",
+    "clear": "Clear",
+    "clearFilters": "Clear filters"
+  },
+  "errors": {
+    "generic": "Something went wrong",
+    "network": "Network error. Please try again.",
+    "notFound": "Page not found",
+    "pageNotFoundDesc": "The page you're looking for doesn't exist or has been moved.",
+    "backToHome": "Back to Home"
+  },
+  "app": {
+    "name": "FitManager",
+    "tagline": "Fitness coaching platform - Bodyweight-first approach"
+  },
+  "features": {
+    "clientManagement": {
+      "title": "Client Management",
+      "description": "Manage your clients and track their progress",
+      "details": "Invite clients, assign programs, monitor activity"
+    },
+    "workoutPrograms": {
+      "title": "Workout Programs",
+      "description": "Create and manage workout programs",
+      "details": "Build sessions, add exercises, configure sets"
+    },
+    "progressTracking": {
+      "title": "Progress Tracking",
+      "description": "Track workouts and performance",
+      "details": "Log sets, view history, monitor gains"
+    }
+  },
+  "language": {
+    "title": "Language",
+    "description": "Choose your preferred language",
+    "english": "English",
+    "french": "Français"
+  },
+  "units": {
+    "title": "Units",
+    "description": "Weight unit preference",
+    "kg": "kg",
+    "lbs": "lbs"
+  },
+  "profile": {
+    "title": "Profile",
+    "description": "Your personal information",
+    "name": "Name",
+    "email": "Email",
+    "updated": "Profile updated successfully",
+    "emailVerificationSent": "Verification email sent to {{email}}. Please check your inbox.",
+    "errors": {
+      "nameRequired": "Name is required",
+      "nameTooShort": "Name must be at least 2 characters",
+      "emailInvalid": "Invalid email format",
+      "emailExists": "Email already registered"
+    }
+  },
+  "account": {
+    "title": "Account",
+    "description": "Sign out of your account",
+    "signOutDescription": "Sign out of your account"
+  },
+  "exercises": {
+    "title": "Exercise Library",
+    "count": "{{count}} exercises",
+    "countFiltered": "{{count}} of {{total}} exercises",
+    "search": "Search exercises...",
+    "noResults": "No exercises found for \"{{query}}\"",
+    "noResultsFiltered": "No exercises match the selected filters",
+    "filterByMuscle": "Filter by muscle group",
+    "empty": "No exercises found",
+    "description": "Description",
+    "noDescription": "No description available",
+    "addToSession": "Add to session",
+    "addToSessionDisabled": "Available when building a session (Epic 3)",
+    "muscleGroups": {
+      "chest": "Chest",
+      "back": "Back",
+      "shoulders": "Shoulders",
+      "arms": "Arms",
+      "core": "Core",
+      "legs": "Legs",
+      "full_body": "Full Body"
+    },
+    "difficulties": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "errors": {
+      "loadFailed": "Failed to load exercises"
+    }
+  },
+  "programs": {
+    "title": "Programs",
+    "subtitle": "Create and manage workout programs",
+    "newProgram": "New Program",
+    "newProgramDescription": "Create a new workout program for your clients",
+    "name": "Program Name",
+    "namePlaceholder": "e.g., Beginner Full Body",
+    "description": "Description",
+    "descriptionPlaceholder": "Brief description of the program",
+    "optional": "optional",
+    "create": "Create Program",
+    "creating": "Creating...",
+    "created": "Program created successfully",
+    "empty": "No programs yet",
+    "emptyDescription": "Create your first workout program",
+    "sessionCount": "{{count}} session",
+    "sessionCount_other": "{{count}} sessions",
+    "duplicate": "Duplicate program",
+    "duplicating": "Duplicating...",
+    "duplicated": "Program duplicated successfully",
+    "copySuffix": "(Copy)",
+    "saved": "Saved",
+    "addDescription": "Add a description...",
+    "deleteProgram": "Delete program",
+    "deleted": "Program deleted successfully",
+    "confirmDelete": "Are you sure you want to delete this program? All sessions and exercises will be removed.",
+    "errors": {
+      "nameRequired": "Program name is required",
+      "loadFailed": "Failed to load programs",
+      "createFailed": "Failed to create program",
+      "notFound": "Program not found",
+      "duplicateFailed": "Failed to duplicate program",
+      "deleteFailed": "Failed to delete program"
+    }
+  },
+  "sessions": {
+    "title": "Sessions",
+    "description": "Add workout sessions to your program",
+    "addSession": "Add Session",
+    "addSessionDescription": "Create a new workout session for this program",
+    "name": "Session Name",
+    "namePlaceholder": "e.g., Upper Body A",
+    "create": "Create Session",
+    "creating": "Creating...",
+    "created": "Session created successfully",
+    "deleted": "Session deleted successfully",
+    "deleteSession": "Delete session",
+    "confirmDelete": "Are you sure you want to delete this session? All exercises will be removed.",
+    "empty": "No sessions yet",
+    "exerciseCount": "{{count}} exercise",
+    "exerciseCount_other": "{{count}} exercises",
+    "errors": {
+      "nameRequired": "Session name is required",
+      "createFailed": "Failed to create session",
+      "deleteFailed": "Failed to delete session"
+    }
+  },
+  "sessionExercises": {
+    "pickExercise": "Add Exercise",
+    "pickExerciseDescription": "Select an exercise from the library to add to this session",
+    "addExercise": "Add Exercise",
+    "added": "Exercise added successfully",
+    "deleted": "Exercise removed successfully",
+    "deleteExercise": "Remove exercise",
+    "empty": "No exercises yet. Add your first exercise.",
+    "sets": "Sets",
+    "reps": "Reps",
+    "rest": "Rest",
+    "restSeconds": "Rest (s)",
+    "note": "Note",
+    "addNote": "Add note",
+    "editNote": "Edit note",
+    "hasNotes": "Has coaching notes",
+    "notePlaceholder": "Add coaching notes (e.g., Focus on slow negatives)",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "errors": {
+      "addFailed": "Failed to add exercise",
+      "reorderFailed": "Failed to reorder exercise",
+      "deleteFailed": "Failed to remove exercise"
+    }
+  },
+  "clientToday": {
+    "title": "Today's Workout",
+    "todaysSession": "Today's Session",
+    "scheduledWorkout": "Your scheduled workout for today",
+    "noProgram": "No program assigned",
+    "contactCoach": "Your coach hasn't assigned a program yet. Check back soon!",
+    "programStartsSoon": "Program Starts Soon",
+    "startsInDays": "Starts in {{count}} day",
+    "startsInDays_other": "Starts in {{count}} days",
+    "getReady": "Get ready to begin your training!",
+    "restDay": "Rest Day",
+    "restDayTitle": "Time to recover",
+    "restDayDescription": "Rest days are important for muscle recovery and growth.",
+    "dayNumber": "Day {{day}}",
+    "sessionOf": "Session {{current}} of {{total}}",
+    "exercises": "Exercises",
+    "exerciseCount": "{{count}} exercise",
+    "exerciseCount_other": "{{count}} exercises",
+    "setsReps": "{{sets}}×{{reps}}",
+    "moreExercises": "+{{count}} more exercise",
+    "moreExercises_other": "+{{count}} more exercises",
+    "startWorkout": "Start Workout",
+    "startWorkoutHint": "Workout logging will be available in a future update",
+    "completed": "Completed",
+    "greatWorkout": "Great workout!",
+    "reviewWorkout": "Review Workout",
+    "upcoming": {
+      "title": "Upcoming Sessions",
+      "description": "Your next 7 days of training",
+      "loadFailed": "Could not load upcoming sessions"
+    },
+    "errors": {
+      "loadFailed": "Failed to load today's session"
+    }
+  },
+  "setLogger": {
+    "setOf": "Set {{current}} of {{total}}",
+    "targetReps": "Target: {{reps}} reps",
+    "weight": "Weight",
+    "reps": "Reps",
+    "logSet": "Log Set",
+    "logging": "Logging...",
+    "setNumber": "Set {{number}}",
+    "repsOnly": "reps"
+  },
+  "activeWorkout": {
+    "title": "Workout",
+    "exerciseOf": "Exercise {{current}} of {{total}}",
+    "setsReps": "{{sets}} sets × {{reps}} reps",
+    "rest": "rest",
+    "coachNotes": "Note",
+    "completedSets": "Completed",
+    "complete": "Done",
+    "exerciseComplete": "Exercise complete!",
+    "nextExercise": "Next Exercise",
+    "finishWorkout": "Finish Workout",
+    "editSet": "Edit Set",
+    "noExercises": "No exercises in this session",
+    "incompleteWarning": "Incomplete Workout",
+    "incompleteWarningDesc": "You have exercises with unlogged sets. Complete anyway?",
+    "completeAnyway": "Complete Anyway",
+    "goBack": "Go Back",
+    "errors": {
+      "loadFailed": "Failed to load workout"
+    }
+  },
+  "sessionSummary": {
+    "greatWorkout": "Great Workout!",
+    "duration": "Duration",
+    "exercises": "Exercises",
+    "setsLogged": "Sets Logged",
+    "completion": "Completion",
+    "perfectSession": "Perfect session! You completed every exercise.",
+    "goodEffort": "Great effort! Keep pushing towards your goals.",
+    "backToHome": "Back to Home"
+  },
+  "sessionPreview": {
+    "title": "Session Preview",
+    "exerciseCount": "{{count}} exercise",
+    "exerciseCount_other": "{{count}} exercises",
+    "previewMode": "Preview mode - Start workout to log sets",
+    "noExercises": "No exercises in this session",
+    "setsReps": "{{sets}} sets × {{reps}} reps",
+    "restTime": "{{seconds}}s rest",
+    "coachNotes": "Coach notes",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "errors": {
+      "loadFailed": "Failed to load session"
+    }
+  },
+  "clientProgram": {
+    "title": "My Program",
+    "subtitle": "Your assigned workout program",
+    "assignedProgram": "Assigned Program",
+    "yourTrainingPlan": "Your current training plan",
+    "noProgram": "No program assigned yet",
+    "contactCoach": "Contact your coach to get a workout program assigned.",
+    "sessions": "Sessions",
+    "noSessions": "No sessions in this program yet.",
+    "sessionCount": "{{count}} session",
+    "sessionCount_other": "{{count}} sessions",
+    "exerciseCount": "{{count}} exercise",
+    "exerciseCount_other": "{{count}} exercises",
+    "errors": {
+      "loadFailed": "Failed to load program"
+    }
+  },
+  "programAssignment": {
+    "pickProgram": "Select a Program",
+    "pickProgramDescription": "Choose a workout program to assign to this client",
+    "searchPrograms": "Search programs...",
+    "noResults": "No programs match your search",
+    "noPrograms": "No programs available. Create one first.",
+    "current": "current",
+    "assign": "Assign Program",
+    "assigning": "Assigning...",
+    "startDate": "Start Date",
+    "startDateHint": "When should the program begin? Default is today.",
+    "assigned": "Program assigned successfully",
+    "confirmReplace": "Replace Program",
+    "replaceWarningTitle": "This will replace the current program",
+    "replaceWarningDescription": "The client's current program will be replaced with the selected one.",
+    "changeProgram": "Change Program",
+    "removeProgram": "Remove Program",
+    "removing": "Removing...",
+    "removed": "Program removed",
+    "errors": {
+      "assignFailed": "Failed to assign program"
+    }
+  },
+  "history": {
+    "title": "Workout History",
+    "subtitle": "Your completed sessions",
+    "pastWorkouts": "Past Workouts",
+    "workoutCount": "{{count}} workout",
+    "workoutCount_other": "{{count}} workouts",
+    "noWorkouts": "No workouts logged yet",
+    "empty": "No workouts yet",
+    "emptyDescription": "Complete your first workout to see your history here.",
+    "today": "Today",
+    "exercisesCompleted": "{{completed}}/{{total}} exercises",
+    "setsLogged": "{{count}} set",
+    "setsLogged_other": "{{count}} sets",
+    "errors": {
+      "loadFailed": "Failed to load workout history"
+    }
+  },
+  "clients": {
+    "title": "Clients",
+    "subtitle": "Manage your client roster",
+    "listTitle": "Client List",
+    "addClient": "Add Client",
+    "addClientDescription": "Add a new client to your roster",
+    "name": "Name",
+    "namePlaceholder": "e.g., John Smith",
+    "email": "Email",
+    "emailPlaceholder": "client@example.com",
+    "add": "Add Client",
+    "adding": "Adding...",
+    "added": "Client added successfully",
+    "count": "{{count}} client",
+    "count_other": "{{count}} clients",
+    "noClients": "No clients yet",
+    "empty": "No clients yet",
+    "emptyDescription": "Add your first client to get started",
+    "noActivity": "No activity yet",
+    "activeToday": "Active today",
+    "activeDaysAgo": "Active {{count}} day ago",
+    "activeDaysAgo_other": "Active {{count}} days ago",
+    "status": {
+      "pending": "Pending",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "invitation": {
+      "send": "Invite",
+      "resend": "Resend",
+      "copied": "Copied!",
+      "linkCopied": "Invitation link copied to clipboard",
+      "generateFailed": "Failed to generate invitation link",
+      "copyFailed": "Failed to copy link to clipboard"
+    },
+    "detail": {
+      "subtitle": "Client details and program",
+      "info": "Contact Information",
+      "infoDescription": "Client's contact and activity details",
+      "joinDate": "Joined",
+      "lastActivity": "Last Activity",
+      "program": "Assigned Program",
+      "programDescription": "The workout program assigned to this client",
+      "noProgram": "No program assigned",
+      "noProgramDescription": "Assign a program to help this client start training",
+      "assignProgram": "Assign Program",
+      "startedOn": "Started on {{date}}",
+      "confirmRemoveProgram": "Are you sure you want to remove the program from {{name}}? They will no longer have access to their current workout.",
+      "workoutHistory": "Workout History",
+      "workoutHistoryDescription": "Recent training sessions",
+      "noWorkoutHistory": "No workouts logged yet",
+      "exercises": "exercises",
+      "sets": "sets",
+      "moreWorkouts": "+{{count}} more workout",
+      "moreWorkouts_other": "+{{count}} more workouts",
+      "dangerZone": "Danger Zone",
+      "dangerZoneDescription": "Irreversible and destructive actions"
+    },
+    "removeClient": "Remove Client",
+    "removing": "Removing...",
+    "removed": "Client removed successfully",
+    "confirmRemove": "Are you sure you want to remove {{name}} from your roster? Their workout history will be preserved.",
+    "errors": {
+      "loadFailed": "Failed to load clients",
+      "addFailed": "Failed to add client",
+      "alreadyExists": "A client with this email already exists",
+      "nameTooShort": "Name must be at least 2 characters",
+      "nameTooLong": "Name must be less than 100 characters",
+      "emailInvalid": "Invalid email format",
+      "notFound": "Client not found",
+      "removeFailed": "Failed to remove client"
+    }
+  },
+  "offline": {
+    "indicator": "You're offline",
+    "savedLocally": "Saved locally",
+    "synced": "Synced"
+  },
+  "pwa": {
+    "install": "Install App",
+    "installed": "App Installed"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back, Coach!",
+    "empty": "No activity yet. Add clients and assign programs to get started.",
+    "allNeedAttention": "All other clients are shown above.",
+    "error": "Failed to load dashboard data. Please try again.",
+    "stats": {
+      "totalClients": "Total Clients",
+      "noClients": "No clients yet",
+      "totalPrograms": "Total Programs",
+      "programCount": "{{count}} program",
+      "programCount_other": "{{count}} programs",
+      "createProgram": "Create your first program",
+      "activeToday": "Active Today",
+      "trainingToday": "Clients training today",
+      "needsAttention": "Needs Attention",
+      "inactiveDays": "Inactive 3+ days"
+    },
+    "needsAttention": {
+      "title": "Needs Attention",
+      "description": "Clients inactive for 7+ days who may need a follow-up"
+    },
+    "recentActivity": {
+      "title": "All Clients",
+      "description": "Your clients sorted by recent activity"
+    }
+  }
+}

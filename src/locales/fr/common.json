@@ -1,0 +1,458 @@
+{
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "clients": "Clients",
+    "programs": "Programmes",
+    "exercises": "Exercices",
+    "settings": "Paramètres",
+    "today": "Aujourd'hui",
+    "program": "Programme",
+    "history": "Historique",
+    "logout": "Déconnexion"
+  },
+  "actions": {
+    "save": "Enregistrer",
+    "saveChanges": "Enregistrer les modifications",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "back": "Retour",
+    "continue": "Continuer",
+    "getStarted": "Commencer",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "retry": "Réessayer",
+    "clear": "Effacer",
+    "clearFilters": "Effacer les filtres"
+  },
+  "errors": {
+    "generic": "Une erreur est survenue",
+    "network": "Erreur réseau. Veuillez réessayer.",
+    "notFound": "Page non trouvée",
+    "pageNotFoundDesc": "La page que vous recherchez n'existe pas ou a été déplacée.",
+    "backToHome": "Retour à l'accueil"
+  },
+  "app": {
+    "name": "FitManager",
+    "tagline": "Plateforme de coaching fitness - Approche poids du corps"
+  },
+  "features": {
+    "clientManagement": {
+      "title": "Gestion des clients",
+      "description": "Gérez vos clients et suivez leur progression",
+      "details": "Invitez des clients, assignez des programmes, suivez l'activité"
+    },
+    "workoutPrograms": {
+      "title": "Programmes d'entraînement",
+      "description": "Créez et gérez des programmes d'entraînement",
+      "details": "Créez des séances, ajoutez des exercices, configurez les séries"
+    },
+    "progressTracking": {
+      "title": "Suivi de progression",
+      "description": "Suivez les entraînements et les performances",
+      "details": "Enregistrez les séries, consultez l'historique, suivez les progrès"
+    }
+  },
+  "language": {
+    "title": "Langue",
+    "description": "Choisissez votre langue préférée",
+    "english": "English",
+    "french": "Français"
+  },
+  "units": {
+    "title": "Unités",
+    "description": "Préférence d'unité de poids",
+    "kg": "kg",
+    "lbs": "lbs"
+  },
+  "profile": {
+    "title": "Profil",
+    "description": "Vos informations personnelles",
+    "name": "Nom",
+    "email": "Email",
+    "updated": "Profil mis à jour avec succès",
+    "emailVerificationSent": "Email de vérification envoyé à {{email}}. Veuillez vérifier votre boîte mail.",
+    "errors": {
+      "nameRequired": "Le nom est requis",
+      "nameTooShort": "Le nom doit contenir au moins 2 caractères",
+      "emailInvalid": "Format d'email invalide",
+      "emailExists": "Email déjà enregistré"
+    }
+  },
+  "account": {
+    "title": "Compte",
+    "description": "Se déconnecter de votre compte",
+    "signOutDescription": "Se déconnecter de votre compte"
+  },
+  "exercises": {
+    "title": "Bibliothèque d'exercices",
+    "count": "{{count}} exercices",
+    "countFiltered": "{{count}} sur {{total}} exercices",
+    "search": "Rechercher des exercices...",
+    "noResults": "Aucun exercice trouvé pour \"{{query}}\"",
+    "noResultsFiltered": "Aucun exercice ne correspond aux filtres sélectionnés",
+    "filterByMuscle": "Filtrer par groupe musculaire",
+    "empty": "Aucun exercice trouvé",
+    "description": "Description",
+    "noDescription": "Aucune description disponible",
+    "addToSession": "Ajouter à la séance",
+    "addToSessionDisabled": "Disponible lors de la création d'une séance (Epic 3)",
+    "muscleGroups": {
+      "chest": "Pectoraux",
+      "back": "Dos",
+      "shoulders": "Épaules",
+      "arms": "Bras",
+      "core": "Abdominaux",
+      "legs": "Jambes",
+      "full_body": "Corps entier"
+    },
+    "difficulties": {
+      "beginner": "Débutant",
+      "intermediate": "Intermédiaire",
+      "advanced": "Avancé"
+    },
+    "errors": {
+      "loadFailed": "Échec du chargement des exercices"
+    }
+  },
+  "programs": {
+    "title": "Programmes",
+    "subtitle": "Créez et gérez vos programmes d'entraînement",
+    "newProgram": "Nouveau programme",
+    "newProgramDescription": "Créez un nouveau programme d'entraînement pour vos clients",
+    "name": "Nom du programme",
+    "namePlaceholder": "ex: Débutant Corps Entier",
+    "description": "Description",
+    "descriptionPlaceholder": "Brève description du programme",
+    "optional": "optionnel",
+    "create": "Créer le programme",
+    "creating": "Création...",
+    "created": "Programme créé avec succès",
+    "empty": "Aucun programme",
+    "emptyDescription": "Créez votre premier programme d'entraînement",
+    "sessionCount": "{{count}} séance",
+    "sessionCount_other": "{{count}} séances",
+    "duplicate": "Dupliquer le programme",
+    "duplicating": "Duplication...",
+    "duplicated": "Programme dupliqué avec succès",
+    "copySuffix": "(Copie)",
+    "saved": "Enregistré",
+    "addDescription": "Ajouter une description...",
+    "deleteProgram": "Supprimer le programme",
+    "deleted": "Programme supprimé avec succès",
+    "confirmDelete": "Êtes-vous sûr de vouloir supprimer ce programme ? Toutes les séances et exercices seront supprimés.",
+    "errors": {
+      "nameRequired": "Le nom du programme est requis",
+      "loadFailed": "Échec du chargement des programmes",
+      "createFailed": "Échec de la création du programme",
+      "notFound": "Programme non trouvé",
+      "duplicateFailed": "Échec de la duplication du programme",
+      "deleteFailed": "Échec de la suppression du programme"
+    }
+  },
+  "sessions": {
+    "title": "Séances",
+    "description": "Ajoutez des séances d'entraînement à votre programme",
+    "addSession": "Ajouter une séance",
+    "addSessionDescription": "Créez une nouvelle séance d'entraînement pour ce programme",
+    "name": "Nom de la séance",
+    "namePlaceholder": "ex: Haut du corps A",
+    "create": "Créer la séance",
+    "creating": "Création...",
+    "created": "Séance créée avec succès",
+    "deleted": "Séance supprimée avec succès",
+    "deleteSession": "Supprimer la séance",
+    "confirmDelete": "Êtes-vous sûr de vouloir supprimer cette séance ? Tous les exercices seront supprimés.",
+    "empty": "Aucune séance",
+    "exerciseCount": "{{count}} exercice",
+    "exerciseCount_other": "{{count}} exercices",
+    "errors": {
+      "nameRequired": "Le nom de la séance est requis",
+      "createFailed": "Échec de la création de la séance",
+      "deleteFailed": "Échec de la suppression de la séance"
+    }
+  },
+  "sessionExercises": {
+    "pickExercise": "Ajouter un exercice",
+    "pickExerciseDescription": "Sélectionnez un exercice de la bibliothèque pour l'ajouter à cette séance",
+    "addExercise": "Ajouter un exercice",
+    "added": "Exercice ajouté avec succès",
+    "deleted": "Exercice supprimé avec succès",
+    "deleteExercise": "Supprimer l'exercice",
+    "empty": "Aucun exercice. Ajoutez votre premier exercice.",
+    "sets": "Séries",
+    "reps": "Reps",
+    "rest": "Repos",
+    "restSeconds": "Repos (s)",
+    "note": "Note",
+    "addNote": "Ajouter une note",
+    "editNote": "Modifier la note",
+    "hasNotes": "Contient des notes",
+    "notePlaceholder": "Ajoutez des notes de coaching (ex: Concentrez-vous sur les négatifs lents)",
+    "moveUp": "Déplacer vers le haut",
+    "moveDown": "Déplacer vers le bas",
+    "errors": {
+      "addFailed": "Échec de l'ajout de l'exercice",
+      "reorderFailed": "Échec du réordonnancement de l'exercice",
+      "deleteFailed": "Échec de la suppression de l'exercice"
+    }
+  },
+  "clientToday": {
+    "title": "Entraînement du jour",
+    "todaysSession": "Séance du jour",
+    "scheduledWorkout": "Votre entraînement prévu pour aujourd'hui",
+    "noProgram": "Aucun programme assigné",
+    "contactCoach": "Votre coach ne vous a pas encore assigné de programme. Revenez bientôt !",
+    "programStartsSoon": "Programme bientôt",
+    "startsInDays": "Commence dans {{count}} jour",
+    "startsInDays_other": "Commence dans {{count}} jours",
+    "getReady": "Préparez-vous à commencer votre entraînement !",
+    "restDay": "Jour de repos",
+    "restDayTitle": "C'est l'heure de récupérer",
+    "restDayDescription": "Les jours de repos sont importants pour la récupération et la croissance musculaire.",
+    "dayNumber": "Jour {{day}}",
+    "sessionOf": "Séance {{current}} sur {{total}}",
+    "exercises": "Exercices",
+    "exerciseCount": "{{count}} exercice",
+    "exerciseCount_other": "{{count}} exercices",
+    "setsReps": "{{sets}}×{{reps}}",
+    "moreExercises": "+{{count}} exercice de plus",
+    "moreExercises_other": "+{{count}} exercices de plus",
+    "startWorkout": "Commencer l'entraînement",
+    "startWorkoutHint": "L'enregistrement des séances sera disponible dans une prochaine mise à jour",
+    "completed": "Terminé",
+    "greatWorkout": "Super entraînement !",
+    "reviewWorkout": "Revoir l'entraînement",
+    "upcoming": {
+      "title": "Séances à venir",
+      "description": "Vos 7 prochains jours d'entraînement",
+      "loadFailed": "Impossible de charger les séances à venir"
+    },
+    "errors": {
+      "loadFailed": "Échec du chargement de la séance du jour"
+    }
+  },
+  "setLogger": {
+    "setOf": "Série {{current}} sur {{total}}",
+    "targetReps": "Objectif : {{reps}} reps",
+    "weight": "Poids",
+    "reps": "Répétitions",
+    "logSet": "Enregistrer",
+    "logging": "Enregistrement...",
+    "setNumber": "Série {{number}}",
+    "repsOnly": "reps"
+  },
+  "activeWorkout": {
+    "title": "Entraînement",
+    "exerciseOf": "Exercice {{current}} sur {{total}}",
+    "setsReps": "{{sets}} séries × {{reps}} reps",
+    "rest": "repos",
+    "coachNotes": "Note",
+    "completedSets": "Terminé",
+    "complete": "Fait",
+    "exerciseComplete": "Exercice terminé !",
+    "nextExercise": "Exercice suivant",
+    "finishWorkout": "Terminer l'entraînement",
+    "editSet": "Modifier la série",
+    "noExercises": "Aucun exercice dans cette séance",
+    "incompleteWarning": "Entraînement incomplet",
+    "incompleteWarningDesc": "Des exercices ont des séries non enregistrées. Terminer quand même ?",
+    "completeAnyway": "Terminer quand même",
+    "goBack": "Retour",
+    "errors": {
+      "loadFailed": "Échec du chargement de l'entraînement"
+    }
+  },
+  "sessionSummary": {
+    "greatWorkout": "Super entraînement !",
+    "duration": "Durée",
+    "exercises": "Exercices",
+    "setsLogged": "Séries effectuées",
+    "completion": "Complétion",
+    "perfectSession": "Séance parfaite ! Vous avez tout complété.",
+    "goodEffort": "Bel effort ! Continuez à progresser.",
+    "backToHome": "Retour à l'accueil"
+  },
+  "sessionPreview": {
+    "title": "Aperçu de la séance",
+    "exerciseCount": "{{count}} exercice",
+    "exerciseCount_other": "{{count}} exercices",
+    "previewMode": "Mode aperçu - Commencez l'entraînement pour enregistrer",
+    "noExercises": "Aucun exercice dans cette séance",
+    "setsReps": "{{sets}} séries × {{reps}} répétitions",
+    "restTime": "{{seconds}}s repos",
+    "coachNotes": "Notes du coach",
+    "showMore": "Voir plus",
+    "showLess": "Voir moins",
+    "errors": {
+      "loadFailed": "Échec du chargement de la séance"
+    }
+  },
+  "clientProgram": {
+    "title": "Mon programme",
+    "subtitle": "Votre programme d'entraînement assigné",
+    "assignedProgram": "Programme assigné",
+    "yourTrainingPlan": "Votre plan d'entraînement actuel",
+    "noProgram": "Aucun programme assigné",
+    "contactCoach": "Contactez votre coach pour obtenir un programme d'entraînement.",
+    "sessions": "Séances",
+    "noSessions": "Aucune séance dans ce programme.",
+    "sessionCount": "{{count}} séance",
+    "sessionCount_other": "{{count}} séances",
+    "exerciseCount": "{{count}} exercice",
+    "exerciseCount_other": "{{count}} exercices",
+    "errors": {
+      "loadFailed": "Échec du chargement du programme"
+    }
+  },
+  "programAssignment": {
+    "pickProgram": "Sélectionner un programme",
+    "pickProgramDescription": "Choisissez un programme d'entraînement à assigner à ce client",
+    "searchPrograms": "Rechercher des programmes...",
+    "noResults": "Aucun programme ne correspond à votre recherche",
+    "noPrograms": "Aucun programme disponible. Créez-en un d'abord.",
+    "current": "actuel",
+    "assign": "Assigner le programme",
+    "assigning": "Attribution...",
+    "startDate": "Date de début",
+    "startDateHint": "Quand le programme doit-il commencer ? Par défaut, aujourd'hui.",
+    "assigned": "Programme assigné avec succès",
+    "confirmReplace": "Remplacer le programme",
+    "replaceWarningTitle": "Cela remplacera le programme actuel",
+    "replaceWarningDescription": "Le programme actuel du client sera remplacé par celui sélectionné.",
+    "changeProgram": "Changer de programme",
+    "removeProgram": "Retirer le programme",
+    "removing": "Retrait...",
+    "removed": "Programme retiré",
+    "errors": {
+      "assignFailed": "Échec de l'assignation du programme"
+    }
+  },
+  "history": {
+    "title": "Historique",
+    "subtitle": "Vos séances terminées",
+    "pastWorkouts": "Entraînements passés",
+    "workoutCount": "{{count}} entraînement",
+    "workoutCount_other": "{{count}} entraînements",
+    "noWorkouts": "Aucun entraînement enregistré",
+    "empty": "Aucun entraînement",
+    "emptyDescription": "Terminez votre premier entraînement pour voir votre historique ici.",
+    "today": "Aujourd'hui",
+    "exercisesCompleted": "{{completed}}/{{total}} exercices",
+    "setsLogged": "{{count}} série",
+    "setsLogged_other": "{{count}} séries",
+    "errors": {
+      "loadFailed": "Échec du chargement de l'historique"
+    }
+  },
+  "clients": {
+    "title": "Clients",
+    "subtitle": "Gérez votre liste de clients",
+    "listTitle": "Liste des clients",
+    "addClient": "Ajouter un client",
+    "addClientDescription": "Ajoutez un nouveau client à votre liste",
+    "name": "Nom",
+    "namePlaceholder": "ex: Jean Dupont",
+    "email": "Email",
+    "emailPlaceholder": "client@exemple.com",
+    "add": "Ajouter",
+    "adding": "Ajout...",
+    "added": "Client ajouté avec succès",
+    "count": "{{count}} client",
+    "count_other": "{{count}} clients",
+    "noClients": "Aucun client",
+    "empty": "Aucun client",
+    "emptyDescription": "Ajoutez votre premier client pour commencer",
+    "noActivity": "Aucune activité",
+    "activeToday": "Actif aujourd'hui",
+    "activeDaysAgo": "Actif il y a {{count}} jour",
+    "activeDaysAgo_other": "Actif il y a {{count}} jours",
+    "status": {
+      "pending": "En attente",
+      "active": "Actif",
+      "inactive": "Inactif"
+    },
+    "invitation": {
+      "send": "Inviter",
+      "resend": "Renvoyer",
+      "copied": "Copié !",
+      "linkCopied": "Lien d'invitation copié dans le presse-papiers",
+      "generateFailed": "Échec de la génération du lien d'invitation",
+      "copyFailed": "Échec de la copie du lien"
+    },
+    "detail": {
+      "subtitle": "Détails et programme du client",
+      "info": "Informations de contact",
+      "infoDescription": "Contact et activité du client",
+      "joinDate": "Inscrit le",
+      "lastActivity": "Dernière activité",
+      "program": "Programme assigné",
+      "programDescription": "Le programme d'entraînement assigné à ce client",
+      "noProgram": "Aucun programme assigné",
+      "noProgramDescription": "Assignez un programme pour aider ce client à commencer l'entraînement",
+      "assignProgram": "Assigner un programme",
+      "startedOn": "Commencé le {{date}}",
+      "confirmRemoveProgram": "Êtes-vous sûr de vouloir retirer le programme de {{name}} ? Il n'aura plus accès à son entraînement actuel.",
+      "workoutHistory": "Historique d'entraînement",
+      "workoutHistoryDescription": "Séances d'entraînement récentes",
+      "noWorkoutHistory": "Aucun entraînement enregistré",
+      "exercises": "exercices",
+      "sets": "séries",
+      "moreWorkouts": "+{{count}} entraînement supplémentaire",
+      "moreWorkouts_other": "+{{count}} entraînements supplémentaires",
+      "dangerZone": "Zone de danger",
+      "dangerZoneDescription": "Actions irréversibles et destructives"
+    },
+    "removeClient": "Retirer le client",
+    "removing": "Retrait...",
+    "removed": "Client retiré avec succès",
+    "confirmRemove": "Êtes-vous sûr de vouloir retirer {{name}} de votre liste ? Son historique d'entraînement sera conservé.",
+    "errors": {
+      "loadFailed": "Échec du chargement des clients",
+      "addFailed": "Échec de l'ajout du client",
+      "alreadyExists": "Un client avec cet email existe déjà",
+      "nameTooShort": "Le nom doit contenir au moins 2 caractères",
+      "nameTooLong": "Le nom doit contenir moins de 100 caractères",
+      "emailInvalid": "Format d'email invalide",
+      "notFound": "Client non trouvé",
+      "removeFailed": "Échec du retrait du client"
+    }
+  },
+  "offline": {
+    "indicator": "Vous êtes hors ligne",
+    "savedLocally": "Enregistré localement",
+    "synced": "Synchronisé"
+  },
+  "pwa": {
+    "install": "Installer l'app",
+    "installed": "App installée"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "welcome": "Bienvenue, Coach !",
+    "empty": "Aucune activité. Ajoutez des clients et assignez des programmes pour commencer.",
+    "allNeedAttention": "Tous les autres clients sont affichés ci-dessus.",
+    "error": "Échec du chargement des données. Veuillez réessayer.",
+    "stats": {
+      "totalClients": "Total clients",
+      "noClients": "Aucun client",
+      "totalPrograms": "Total programmes",
+      "programCount": "{{count}} programme",
+      "programCount_other": "{{count}} programmes",
+      "createProgram": "Créez votre premier programme",
+      "activeToday": "Actifs aujourd'hui",
+      "trainingToday": "Clients qui s'entraînent aujourd'hui",
+      "needsAttention": "À suivre",
+      "inactiveDays": "Inactifs 3+ jours"
+    },
+    "needsAttention": {
+      "title": "À suivre",
+      "description": "Clients inactifs depuis 7+ jours qui nécessitent un suivi"
+    },
+    "recentActivity": {
+      "title": "Tous les clients",
+      "description": "Vos clients triés par activité récente"
+    }
+  }
+}

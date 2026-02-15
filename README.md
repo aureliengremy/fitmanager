@@ -35,6 +35,50 @@ Copy `.env.example` to `.env.local` and fill in your Supabase credentials:
 cp .env.example .env.local
 ```
 
+Get your credentials from:
+1. Go to https://supabase.com/dashboard
+2. Select your project (or create one)
+3. Navigate to Settings > API
+4. Copy the Project URL and anon/public key
+
+## Database Setup
+
+Run the database migrations in order:
+
+```bash
+# Option 1: Supabase Dashboard
+# Go to SQL Editor and run each file in supabase/migrations/
+
+# Option 2: Supabase CLI
+supabase db push
+
+# Option 3: Direct psql
+psql -h your-db-host -U postgres -d postgres -f supabase/migrations/00001_initial_schema.sql
+psql -h your-db-host -U postgres -d postgres -f supabase/migrations/00002_programs_sessions.sql
+psql -h your-db-host -U postgres -d postgres -f supabase/migrations/00003_clients_performance.sql
+psql -h your-db-host -U postgres -d postgres -f supabase/migrations/00004_rls_policies.sql
+```
+
+### Row Level Security (RLS)
+
+RLS policies enforce data isolation:
+- **Coaches** can only access their own data
+- **Clients** can only view their own performance data
+- Access to sessions/exercises cascades from program ownership
+
+Migration `00004_rls_policies.sql` must be run after schema migrations.
+
+### Database Schema
+
+The database includes these tables:
+- `coaches` - Fitness coaches with preferences
+- `exercises` - Exercise library (multilingual)
+- `clients` - Clients managed by coaches
+- `programs` - Workout programs
+- `workout_sessions` - Sessions within programs
+- `session_exercises` - Exercises with configuration
+- `performance_logs` - Client workout performance
+
 ## Project Structure
 
 ```
