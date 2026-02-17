@@ -24,6 +24,7 @@ const Signup = lazy(() => import('@/pages/auth/Signup'));
 const Invite = lazy(() => import('@/pages/auth/Invite'));
 const ResetPassword = lazy(() => import('@/pages/auth/ResetPassword'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
+const Prototypes = lazy(() => import('@/pages/Prototypes'));
 
 // Coach pages
 const CoachDashboard = lazy(() => import('@/pages/coach/Dashboard'));
@@ -57,6 +58,14 @@ export const router = createBrowserRouter([
         element: (
           <LazyPage>
             <Landing />
+          </LazyPage>
+        ),
+      },
+      {
+        path: '/prototypes',
+        element: (
+          <LazyPage>
+            <Prototypes />
           </LazyPage>
         ),
       },
