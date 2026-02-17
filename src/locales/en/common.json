@@ -66,6 +66,13 @@
     "kg": "kg",
     "lbs": "lbs"
   },
+  "theme": {
+    "title": "Theme",
+    "description": "Choose your preferred appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
   "profile": {
     "title": "Profile",
     "description": "Your personal information",

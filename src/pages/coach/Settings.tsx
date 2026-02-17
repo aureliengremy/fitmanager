@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
-import { Loader2, User, Globe, Scale, LogOut } from 'lucide-react';
+import { Loader2, User, Globe, Scale, LogOut, Palette } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -15,6 +15,7 @@ import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import { UnitSwitcher } from '@/components/shared/UnitSwitcher';
+import { ThemeSwitcher } from '@/components/shared/ThemeSwitcher';
 import { useAuth } from '@/hooks/use-auth';
 import { useCoachProfile } from '@/hooks/use-coach-profile';
 import { profileSchema, type ProfileFormData } from '@/lib/validators/profile';
@@ -220,6 +221,20 @@ export default function CoachSettings() {
         </CardHeader>
         <CardContent>
           <UnitSwitcher />
+        </CardContent>
+      </Card>
+
+      {/* Theme Section */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <Palette className="h-5 w-5" />
+            <CardTitle>{t('theme.title')}</CardTitle>
+          </div>
+          <CardDescription>{t('theme.description')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ThemeSwitcher />
         </CardContent>
       </Card>
 

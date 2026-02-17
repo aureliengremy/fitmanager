@@ -5,8 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { User, Globe, Scale, LogOut } from 'lucide-react';
+import { User, Globe, Scale, LogOut, Palette } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
+import { ThemeSwitcher } from '@/components/shared/ThemeSwitcher';
 
 export default function ClientSettings() {
   const { t } = useTranslation();
@@ -65,6 +66,19 @@ export default function ClientSettings() {
             <Button variant="outline">{t('units.kg')}</Button>
             <Button variant="outline">{t('units.lbs')}</Button>
           </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <Palette className="h-5 w-5" />
+            <CardTitle>{t('theme.title')}</CardTitle>
+          </div>
+          <CardDescription>{t('theme.description')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ThemeSwitcher />
         </CardContent>
       </Card>
 
