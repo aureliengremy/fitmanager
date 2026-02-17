@@ -27,7 +27,7 @@ export default function ClientLayout() {
 
       {/* Header (desktop) */}
       <header className="sticky top-0 z-50 hidden md:block w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-14 items-center">
+        <div className="container mx-auto px-4 flex h-14 items-center">
           <Link to={CLIENT_ROUTES.TODAY} className="flex items-center gap-2 font-bold">
             <Dumbbell className="h-5 w-5 text-primary" />
             <span>{t('app.name')}</span>
@@ -56,7 +56,7 @@ export default function ClientLayout() {
       </header>
 
       {/* Main Content */}
-      <main className="container py-6">
+      <main className="container mx-auto px-4 py-6">
         <Outlet />
       </main>
 
