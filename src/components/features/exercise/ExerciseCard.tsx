@@ -2,10 +2,14 @@
 // Story 2.2: Browse Exercise Library
 // Displays exercise details in a card format
 
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Dumbbell } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import type { Exercise } from '@/types/database';
+
+const IMG_BASE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises';
 
 // Valid muscle groups from database schema
 const VALID_MUSCLE_GROUPS = ['chest', 'back', 'shoulders', 'arms', 'core', 'legs', 'full_body'] as const;
@@ -18,6 +22,7 @@ interface ExerciseCardProps {
 }
 
 export function ExerciseCard({ exercise, onClick }: ExerciseCardProps) {
+  const [imgError, setImgError] = useState(false);
   const { t, i18n } = useTranslation();
   const language = i18n.resolvedLanguage || 'en';
 
@@ -45,9 +50,24 @@ export function ExerciseCard({ exercise, onClick }: ExerciseCardProps) {
 
   return (
     <Card
-      className={`hover:shadow-md transition-shadow${onClick ? ' cursor-pointer' : ''}`}
+      className={`hover:shadow-md transition-shadow overflow-hidden${onClick ? ' cursor-pointer' : ''}`}
       onClick={onClick}
     >
+      {exercise.exercise_db_id && !imgError ? (
+        <div className="aspect-[4/3] bg-muted overflow-hidden">
+          <img
+            src={`${IMG_BASE}/${exercise.exercise_db_id}/0.jpg`}
+            alt={name}
+            className="w-full h-full object-contain"
+            loading="lazy"
+            onError={() => setImgError(true)}
+          />
+        </div>
+      ) : (
+        <div className="aspect-[4/3] bg-muted flex items-center justify-center">
+          <Dumbbell className="h-10 w-10 text-muted-foreground/20" />
+        </div>
+      )}
       <CardContent className="p-4">
         <h3 className="font-medium text-sm leading-tight mb-2">{name}</h3>
         <div className="flex flex-wrap gap-2">

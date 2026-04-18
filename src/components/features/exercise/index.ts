@@ -7,3 +7,4 @@ export { ExerciseDetailDialog } from './ExerciseDetailDialog';
 export { ExerciseFormDialog } from './ExerciseFormDialog';
 export type { ExerciseFormData } from './ExerciseFormDialog';
 export { ExerciseVideo } from './ExerciseVideo';
+export { ExerciseAnimation } from './ExerciseAnimation';

@@ -21,7 +21,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import type { Exercise } from '@/types/database';
-import { ExerciseVideo } from './ExerciseVideo';
+import { ExerciseAnimation } from './ExerciseAnimation';
 
 // Valid muscle groups from database schema
 const VALID_MUSCLE_GROUPS = ['chest', 'back', 'shoulders', 'arms', 'core', 'legs', 'full_body'] as const;
@@ -107,15 +107,12 @@ export function ExerciseDetailDialog({
           </DialogDescription>
         </DialogHeader>
 
-        {exercise.video_url && (
-          <div className="py-2">
-            <ExerciseVideo
-              videoUrl={exercise.video_url}
-              thumbnailUrl={exercise.thumbnail_url}
-              exerciseName={name}
-            />
-          </div>
-        )}
+        <div className="py-2">
+          <ExerciseAnimation
+            exerciseDbId={exercise.exercise_db_id}
+            exerciseName={name}
+          />
+        </div>
 
         <div className="py-4">
           <h4 className="text-sm font-medium mb-2">{t('exercises.description')}</h4>

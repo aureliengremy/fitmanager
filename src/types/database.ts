@@ -57,6 +57,7 @@ export type Database = {
           coach_id: string | null
           video_url: string | null
           thumbnail_url: string | null
+          exercise_db_id: string | null
           created_at: string
         }
         Insert: {
@@ -71,6 +72,7 @@ export type Database = {
           coach_id?: string | null
           video_url?: string | null
           thumbnail_url?: string | null
+          exercise_db_id?: string | null
           created_at?: string
         }
         Update: {
@@ -85,6 +87,7 @@ export type Database = {
           coach_id?: string | null
           video_url?: string | null
           thumbnail_url?: string | null
+          exercise_db_id?: string | null
           created_at?: string
         }
         Relationships: [

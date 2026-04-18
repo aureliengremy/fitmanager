@@ -254,7 +254,8 @@ export default function CoachExercises() {
       {isLoading && (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {Array.from({ length: 12 }).map((_, i) => (
-            <Card key={i}>
+            <Card key={i} className="overflow-hidden">
+              <Skeleton className="aspect-[4/3] w-full" />
               <CardContent className="p-4">
                 <Skeleton className="h-5 w-3/4 mb-2" />
                 <div className="flex gap-2">
