@@ -7,10 +7,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { User, Globe, Scale, LogOut, Palette } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
+import { UnitSwitcher } from '@/components/shared/UnitSwitcher';
 import { ThemeSwitcher } from '@/components/shared/ThemeSwitcher';
+import { useMyProfile } from '@/hooks/use-my-profile';
+import type { PreferredUnit } from '@/types/database';
 
 export default function ClientSettings() {
   const { t } = useTranslation();
+  const { profile, updateUnitAsync, isUpdatingUnit } = useMyProfile();
 
   return (
     <div className="space-y-6">
@@ -61,11 +65,12 @@ export default function ClientSettings() {
           </div>
           <CardDescription>{t('units.description')}</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex gap-2">
-            <Button variant="outline">{t('units.kg')}</Button>
-            <Button variant="outline">{t('units.lbs')}</Button>
-          </div>
+        <CardContent>
+          <UnitSwitcher
+            currentUnit={(profile?.preferred_unit as PreferredUnit) ?? 'kg'}
+            onUnitChange={updateUnitAsync}
+            isUpdating={isUpdatingUnit}
+          />
         </CardContent>
       </Card>
 

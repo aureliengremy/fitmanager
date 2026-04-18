@@ -10,6 +10,7 @@ import type { Exercise } from '@/types/database';
 // Valid muscle groups from database schema
 const VALID_MUSCLE_GROUPS = ['chest', 'back', 'shoulders', 'arms', 'core', 'legs', 'full_body'] as const;
 const VALID_DIFFICULTIES = ['beginner', 'intermediate', 'advanced'] as const;
+const VALID_EQUIPMENT = ['body_only', 'kettlebell', 'pull_up_bar', 'resistance_band', 'dumbbell', 'barbell', 'bench', 'rings', 'parallettes', 'jump_rope', 'medicine_ball', 'trx'] as const;
 
 interface ExerciseCardProps {
   exercise: Exercise;
@@ -33,8 +34,14 @@ export function ExerciseCard({ exercise, onClick }: ExerciseCardProps) {
     ? exercise.difficulty
     : 'beginner';
 
+  // Validate equipment with fallback
+  const equipment = VALID_EQUIPMENT.includes(exercise.equipment as typeof VALID_EQUIPMENT[number])
+    ? exercise.equipment
+    : 'body_only';
+
   const muscleGroupKey = `exercises.muscleGroups.${muscleGroup}`;
   const difficultyKey = `exercises.difficulties.${difficulty}`;
+  const equipmentKey = `exercises.equipment.${equipment}`;
 
   return (
     <Card
@@ -50,6 +57,11 @@ export function ExerciseCard({ exercise, onClick }: ExerciseCardProps) {
           <Badge variant="secondary" className="text-xs">
             {t(difficultyKey)}
           </Badge>
+          {equipment !== 'body_only' && (
+            <Badge variant="default" className="text-xs">
+              {t(equipmentKey)}
+            </Badge>
+          )}
         </div>
       </CardContent>
     </Card>

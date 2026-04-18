@@ -29,8 +29,10 @@ export default function CoachSettings() {
     error: profileError,
     updateNameAsync,
     updateEmailAsync,
+    updateUnitAsync,
     isUpdatingName,
     isUpdatingEmail,
+    isUpdatingUnit,
   } = useCoachProfile();
   // Note: Language sync moved to CoachLayout (Story 1.5)
 
@@ -220,7 +222,11 @@ export default function CoachSettings() {
           <CardDescription>{t('units.description')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <UnitSwitcher />
+          <UnitSwitcher
+            currentUnit={profile?.preferred_unit ?? 'kg'}
+            onUnitChange={updateUnitAsync}
+            isUpdating={isUpdatingUnit}
+          />
         </CardContent>
       </Card>
 

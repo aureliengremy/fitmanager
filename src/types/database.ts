@@ -53,6 +53,10 @@ export type Database = {
           description_fr: string | null
           muscle_group: string
           difficulty: string
+          equipment: string
+          coach_id: string | null
+          video_url: string | null
+          thumbnail_url: string | null
           created_at: string
         }
         Insert: {
@@ -63,6 +67,10 @@ export type Database = {
           description_fr?: string | null
           muscle_group: string
           difficulty: string
+          equipment?: string
+          coach_id?: string | null
+          video_url?: string | null
+          thumbnail_url?: string | null
           created_at?: string
         }
         Update: {
@@ -73,9 +81,21 @@ export type Database = {
           description_fr?: string | null
           muscle_group?: string
           difficulty?: string
+          equipment?: string
+          coach_id?: string | null
+          video_url?: string | null
+          thumbnail_url?: string | null
           created_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: 'exercises_coach_id_fkey'
+            columns: ['coach_id']
+            isOneToOne: false
+            referencedRelation: 'coaches'
+            referencedColumns: ['id']
+          }
+        ]
       }
       clients: {
         Row: {
@@ -87,6 +107,7 @@ export type Database = {
           invitation_token: string | null
           invitation_expires_at: string | null
           status: string
+          preferred_unit: string
           last_activity_at: string | null
           program_id: string | null
           program_started_at: string | null
@@ -102,6 +123,7 @@ export type Database = {
           invitation_token?: string | null
           invitation_expires_at?: string | null
           status?: string
+          preferred_unit?: string
           last_activity_at?: string | null
           program_id?: string | null
           program_started_at?: string | null
@@ -117,6 +139,7 @@ export type Database = {
           invitation_token?: string | null
           invitation_expires_at?: string | null
           status?: string
+          preferred_unit?: string
           last_activity_at?: string | null
           program_id?: string | null
           program_started_at?: string | null
@@ -358,11 +381,26 @@ export type MuscleGroup =
   | 'legs'
   | 'full_body'
 
+// Equipment types
+export type Equipment =
+  | 'body_only'
+  | 'kettlebell'
+  | 'pull_up_bar'
+  | 'resistance_band'
+  | 'dumbbell'
+  | 'barbell'
+  | 'bench'
+  | 'rings'
+  | 'parallettes'
+  | 'jump_rope'
+  | 'medicine_ball'
+  | 'trx'
+
 // Difficulty levels
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced'
 
 // Client status values
-export type ClientStatus = 'pending' | 'active' | 'inactive'
+export type ClientStatus = 'pending' | 'active' | 'inactive' | 'removed'
 
 // Preferred language options
 export type PreferredLanguage = 'en' | 'fr'

@@ -1,9 +1,10 @@
 // ExerciseDetailDialog Component
 // Story 2.5: View Exercise Details
 // Displays full exercise details in a modal dialog
+// Coach Exercise CRUD: Edit/Delete actions for coach's own exercises
 
 import { useTranslation } from 'react-i18next';
-import { Plus } from 'lucide-react';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -20,21 +21,35 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import type { Exercise } from '@/types/database';
+import { ExerciseVideo } from './ExerciseVideo';
 
 // Valid muscle groups from database schema
 const VALID_MUSCLE_GROUPS = ['chest', 'back', 'shoulders', 'arms', 'core', 'legs', 'full_body'] as const;
 const VALID_DIFFICULTIES = ['beginner', 'intermediate', 'advanced'] as const;
+const VALID_EQUIPMENT = ['body_only', 'kettlebell', 'pull_up_bar', 'resistance_band', 'dumbbell', 'barbell', 'bench', 'rings', 'parallettes', 'jump_rope', 'medicine_ball', 'trx'] as const;
 
 interface ExerciseDetailDialogProps {
   exercise: Exercise | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Whether the current user owns this exercise (can edit/delete) */
+  isOwner?: boolean;
+  /** Called when user clicks edit */
+  onEdit?: (exercise: Exercise) => void;
+  /** Called when user confirms delete */
+  onDelete?: (exercise: Exercise) => void;
+  /** Whether a delete operation is in progress */
+  isDeleting?: boolean;
 }
 
 export function ExerciseDetailDialog({
   exercise,
   open,
   onOpenChange,
+  isOwner = false,
+  onEdit,
+  onDelete,
+  isDeleting = false,
 }: ExerciseDetailDialogProps) {
   const { t, i18n } = useTranslation();
 
@@ -56,6 +71,17 @@ export function ExerciseDetailDialog({
     ? exercise.difficulty
     : 'beginner';
 
+  // Validate equipment with fallback
+  const equipment = VALID_EQUIPMENT.includes(exercise.equipment as typeof VALID_EQUIPMENT[number])
+    ? exercise.equipment
+    : 'body_only';
+
+  const handleDelete = () => {
+    if (exercise && window.confirm(t('exercises.form.confirmDelete'))) {
+      onDelete?.(exercise);
+    }
+  };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
@@ -68,8 +94,28 @@ export function ExerciseDetailDialog({
             <Badge variant="secondary">
               {t(`exercises.difficulties.${difficulty}`)}
             </Badge>
+            {equipment !== 'body_only' && (
+              <Badge variant="default">
+                {t(`exercises.equipment.${equipment}`)}
+              </Badge>
+            )}
+            {isOwner && (
+              <Badge variant="secondary" className="text-xs">
+                {t('exercises.form.custom')}
+              </Badge>
+            )}
           </DialogDescription>
         </DialogHeader>
+
+        {exercise.video_url && (
+          <div className="py-2">
+            <ExerciseVideo
+              videoUrl={exercise.video_url}
+              thumbnailUrl={exercise.thumbnail_url}
+              exerciseName={name}
+            />
+          </div>
+        )}
 
         <div className="py-4">
           <h4 className="text-sm font-medium mb-2">{t('exercises.description')}</h4>
@@ -84,20 +130,43 @@ export function ExerciseDetailDialog({
           )}
         </div>
 
-        <DialogFooter>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <span tabIndex={0} className="w-full sm:w-auto">
-                <Button disabled className="w-full pointer-events-none">
-                  <Plus className="mr-2 h-4 w-4" />
-                  {t('exercises.addToSession')}
-                </Button>
-              </span>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>{t('exercises.addToSessionDisabled')}</p>
-            </TooltipContent>
-          </Tooltip>
+        <DialogFooter className="flex-col sm:flex-row gap-2">
+          {isOwner && (
+            <>
+              <Button
+                variant="destructive"
+                size="sm"
+                onClick={handleDelete}
+                disabled={isDeleting}
+              >
+                <Trash2 className="mr-2 h-4 w-4" />
+                {isDeleting ? t('exercises.form.deleting') : t('actions.delete')}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => onEdit?.(exercise)}
+              >
+                <Pencil className="mr-2 h-4 w-4" />
+                {t('actions.edit')}
+              </Button>
+            </>
+          )}
+          {!isOwner && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span tabIndex={0} className="w-full sm:w-auto">
+                  <Button disabled className="w-full pointer-events-none">
+                    <Plus className="mr-2 h-4 w-4" />
+                    {t('exercises.addToSession')}
+                  </Button>
+                </span>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>{t('exercises.addToSessionDisabled')}</p>
+              </TooltipContent>
+            </Tooltip>
+          )}
         </DialogFooter>
       </DialogContent>
     </Dialog>

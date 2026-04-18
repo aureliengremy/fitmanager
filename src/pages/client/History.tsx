@@ -9,11 +9,16 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import { History, Calendar, AlertCircle, CheckCircle2, ChevronRight, Target } from 'lucide-react';
 import { useWorkoutHistory } from '@/hooks/use-workout-history';
+import { useMyProfile } from '@/hooks/use-my-profile';
+import { toDisplayWeight } from '@/lib/weight-converter';
 import { buildRoute } from '@/router/routes';
+import type { PreferredUnit } from '@/types/database';
 
 export default function ClientHistory() {
   const { t, i18n } = useTranslation();
   const { data: history, isLoading, error } = useWorkoutHistory();
+  const { data: profile } = useMyProfile();
+  const unit: PreferredUnit = (profile?.preferred_unit as PreferredUnit) ?? 'kg';
 
   // Format date for display
   const formatDate = (dateStr: string) => {
@@ -133,6 +138,12 @@ export default function ClientHistory() {
                       </span>
                       <span>•</span>
                       <span>{t('history.setsLogged', { count: entry.setsLogged })}</span>
+                      {entry.totalVolumeKg > 0 && (
+                        <>
+                          <span>•</span>
+                          <span>{Math.round(toDisplayWeight(entry.totalVolumeKg, unit) ?? 0).toLocaleString()} {t(`units.${unit}`)}</span>
+                        </>
+                      )}
                     </div>
                   </div>
 

@@ -10,12 +10,15 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Check, Minus, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import type { PreferredUnit } from '@/types/database';
+import { weightStep } from '@/lib/weight-converter';
 
 interface SetLoggerProps {
   setNumber: number;
   totalSets: number;
   targetReps: number;
   previousWeight?: number | null;
+  unit?: PreferredUnit;
   onLog: (weight: number | null, reps: number) => void;
   isLogging?: boolean;
 }
@@ -25,9 +28,11 @@ export function SetLogger({
   totalSets,
   targetReps,
   previousWeight,
+  unit = 'kg',
   onLog,
   isLogging = false,
 }: SetLoggerProps) {
+  const step = weightStep(unit);
   const { t } = useTranslation();
 
   // State for input values - initialize with previousWeight
@@ -37,10 +42,10 @@ export function SetLogger({
   );
   const [reps, setReps] = useState<string>(String(targetReps));
 
-  // Weight quick adjust (+/- 5)
-  const adjustWeight = (delta: number) => {
+  // Weight quick adjust (+/- step)
+  const adjustWeight = (direction: 1 | -1) => {
     const currentWeight = parseFloat(weight) || 0;
-    const newWeight = Math.max(0, currentWeight + delta);
+    const newWeight = Math.max(0, currentWeight + direction * step);
     setWeight(String(newWeight));
   };
 
@@ -82,11 +87,11 @@ export function SetLogger({
               variant="outline"
               size="icon"
               className="h-11 w-11 shrink-0"
-              onClick={() => adjustWeight(-5)}
+              onClick={() => adjustWeight(-1)}
               disabled={isLogging}
             >
               <Minus className="h-5 w-5" />
-              <span className="sr-only">-5</span>
+              <span className="sr-only">-{step}</span>
             </Button>
             <div className="relative flex-1">
               <Input
@@ -99,7 +104,7 @@ export function SetLogger({
                 disabled={isLogging}
               />
               <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">
-                {t('units.kg')}
+                {t(`units.${unit}`)}
               </span>
             </div>
             <Button
@@ -107,11 +112,11 @@ export function SetLogger({
               variant="outline"
               size="icon"
               className="h-11 w-11 shrink-0"
-              onClick={() => adjustWeight(5)}
+              onClick={() => adjustWeight(1)}
               disabled={isLogging}
             >
               <Plus className="h-5 w-5" />
-              <span className="sr-only">+5</span>
+              <span className="sr-only">+{step}</span>
             </Button>
           </div>
         </div>
@@ -185,10 +190,11 @@ interface CompletedSetProps {
   setNumber: number;
   weight: number | null;
   reps: number;
+  unit?: PreferredUnit;
   onEdit: () => void;
 }
 
-export function CompletedSet({ setNumber, weight, reps, onEdit }: CompletedSetProps) {
+export function CompletedSet({ setNumber, weight, reps, unit = 'kg', onEdit }: CompletedSetProps) {
   const { t } = useTranslation();
 
   return (
@@ -211,7 +217,7 @@ export function CompletedSet({ setNumber, weight, reps, onEdit }: CompletedSetPr
         </span>
       </div>
       <div className="text-sm text-muted-foreground">
-        {weight != null ? `${weight} ${t('units.kg')} × ${reps}` : `${reps} ${t('setLogger.repsOnly')}`}
+        {weight != null ? `${weight} ${t(`units.${unit}`)} × ${reps}` : `${reps} ${t('setLogger.repsOnly')}`}
       </div>
     </button>
   );

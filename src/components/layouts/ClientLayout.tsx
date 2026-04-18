@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { CLIENT_ROUTES } from '@/router/routes';
 import { OfflineIndicator } from '@/components/shared/OfflineIndicator';
 import { InstallPrompt } from '@/components/shared/InstallPrompt';
+import { ErrorBoundary } from '@/components/errors/ErrorBoundary';
 
 const navItems = [
   { href: CLIENT_ROUTES.TODAY, labelKey: 'nav.today', icon: Calendar },
@@ -57,7 +58,9 @@ export default function ClientLayout() {
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-6">
-        <Outlet />
+        <ErrorBoundary>
+          <Outlet />
+        </ErrorBoundary>
       </main>
 
       {/* Bottom Navigation (mobile) */}

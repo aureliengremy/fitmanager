@@ -21,7 +21,8 @@ import { SetLogger, CompletedSet } from '@/components/features/workout/SetLogger
 import { SessionSummary } from '@/components/features/workout/SessionSummary';
 import { CLIENT_ROUTES } from '@/router/routes';
 import { cn } from '@/lib/utils';
-import type { PerformanceLog } from '@/types/database';
+import type { PerformanceLog, PreferredUnit } from '@/types/database';
+import { toDisplayWeight, toStorageWeight } from '@/lib/weight-converter';
 
 // Helper to calculate duration - defined outside component for purity
 const calculateDuration = (startTime: number): number => {
@@ -44,6 +45,7 @@ export default function ActiveWorkout() {
   // Fetch session data
   const { data: session, isLoading: sessionLoading, error: sessionError } = useClientSession(sessionId);
   const { data: profile } = useMyProfile();
+  const unit: PreferredUnit = (profile?.preferred_unit as PreferredUnit) ?? 'kg';
 
   // Fetch existing logs
   const { data: logs } = useWorkoutSessionLogs(sessionId, profile?.id);
@@ -77,9 +79,9 @@ export default function ActiveWorkout() {
   // Calculate next set number
   const nextSetNumber = currentExerciseLogs.length + 1;
 
-  // Get previous set weight for default
+  // Get previous set weight for default (converted to display unit)
   const previousWeight = currentExerciseLogs.length > 0
-    ? currentExerciseLogs[currentExerciseLogs.length - 1].weight_kg
+    ? toDisplayWeight(currentExerciseLogs[currentExerciseLogs.length - 1].weight_kg, unit)
     : null;
 
   // Check if all sets for current exercise are complete
@@ -90,11 +92,12 @@ export default function ActiveWorkout() {
   // Calculate workout-wide stats
   const workoutStats = useMemo(() => {
     if (!session || !logs) {
-      return { exercisesCompleted: 0, totalSets: 0, isComplete: false };
+      return { exercisesCompleted: 0, totalSets: 0, totalVolumeKg: 0, isComplete: false };
     }
 
     let exercisesCompleted = 0;
     let totalSetsLogged = 0;
+    let totalVolumeKg = 0;
 
     for (const exercise of session.exercises) {
       const exerciseLogs = logs[exercise.id] ?? [];
@@ -102,11 +105,17 @@ export default function ActiveWorkout() {
       if (exerciseLogs.length >= exercise.sets) {
         exercisesCompleted++;
       }
+      for (const log of exerciseLogs) {
+        if (log.weight_kg != null) {
+          totalVolumeKg += log.weight_kg * log.reps_completed;
+        }
+      }
     }
 
     return {
       exercisesCompleted,
       totalSets: totalSetsLogged,
+      totalVolumeKg,
       isComplete: exercisesCompleted === session.exercises.length,
     };
   }, [session, logs]);
@@ -131,7 +140,7 @@ export default function ActiveWorkout() {
       await logSet.mutateAsync({
         sessionExerciseId: currentExercise.id,
         setNumber: nextSetNumber,
-        weightKg: weight,
+        weightKg: toStorageWeight(weight, unit),
         repsCompleted: reps,
       });
 
@@ -147,7 +156,7 @@ export default function ActiveWorkout() {
   // Open edit dialog
   const openEditDialog = (log: PerformanceLog) => {
     setEditingLog(log);
-    setEditWeight(log.weight_kg != null ? String(log.weight_kg) : '');
+    setEditWeight(log.weight_kg != null ? String(toDisplayWeight(log.weight_kg, unit)) : '');
     setEditReps(String(log.reps_completed));
   };
 
@@ -158,7 +167,7 @@ export default function ActiveWorkout() {
     try {
       await updateLog.mutateAsync({
         id: editingLog.id,
-        weightKg: editWeight === '' ? null : parseFloat(editWeight),
+        weightKg: toStorageWeight(editWeight === '' ? null : parseFloat(editWeight), unit),
         repsCompleted: parseInt(editReps) || editingLog.reps_completed,
       });
       setEditingLog(null);
@@ -261,6 +270,8 @@ export default function ActiveWorkout() {
         exercisesCompleted={workoutStats.exercisesCompleted}
         totalExercises={session.exercises.length}
         setsLogged={workoutStats.totalSets}
+        totalVolumeKg={workoutStats.totalVolumeKg}
+        unit={unit}
         onFinish={() => navigate(CLIENT_ROUTES.TODAY)}
       />
     );
@@ -350,8 +361,9 @@ export default function ActiveWorkout() {
               <CompletedSet
                 key={log.id}
                 setNumber={log.set_number}
-                weight={log.weight_kg}
+                weight={toDisplayWeight(log.weight_kg, unit)}
                 reps={log.reps_completed}
+                unit={unit}
                 onEdit={() => openEditDialog(log)}
               />
             ))}
@@ -367,6 +379,7 @@ export default function ActiveWorkout() {
           totalSets={currentExercise.sets}
           targetReps={currentExercise.target_reps}
           previousWeight={previousWeight}
+          unit={unit}
           onLog={handleLogSet}
           isLogging={logSet.isPending}
         />
@@ -412,7 +425,7 @@ export default function ActiveWorkout() {
                   className="pr-10"
                 />
                 <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">
-                  {t('units.kg')}
+                  {t(`units.${unit}`)}
                 </span>
               </div>
             </div>

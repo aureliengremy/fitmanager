@@ -381,13 +381,174 @@ INSERT INTO exercises (name_en, name_fr, description_en, description_fr, muscle_
  'full_body', 'intermediate');
 
 -- ============================================
+-- ADDITIONAL CORE EXERCISES (from free-exercise-db)
+-- ============================================
+
+INSERT INTO exercises (name_en, name_fr, description_en, description_fr, muscle_group, difficulty) VALUES
+('Crunches', 'Crunchs',
+ 'Lie on back with knees bent, curl shoulders off the ground. Classic abdominal isolation.',
+ 'Allongé sur le dos, genoux pliés, enroulez les épaules du sol. Isolation classique des abdominaux.',
+ 'core', 'beginner'),
+
+('Reverse Crunch', 'Crunch inversé',
+ 'Lie on back, bring knees toward chest lifting hips off the ground. Targets lower abs.',
+ 'Allongé sur le dos, amenez les genoux vers la poitrine en décollant les hanches. Cible le bas des abdos.',
+ 'core', 'beginner'),
+
+('Russian Twist', 'Rotation russe',
+ 'Seated with feet off the ground, rotate torso side to side. Works obliques and rotational strength.',
+ 'Assis pieds décollés du sol, tournez le torse de gauche à droite. Travaille les obliques et la rotation.',
+ 'core', 'intermediate'),
+
+('Oblique Crunches', 'Crunchs obliques',
+ 'Side-lying crunch targeting the oblique muscles. Alternate sides for balance.',
+ 'Crunch allongé sur le côté ciblant les obliques. Alternez les côtés pour l''équilibre.',
+ 'core', 'beginner'),
+
+('Cross-Body Crunch', 'Crunch croisé',
+ 'Crunch bringing opposite elbow to knee. Targets obliques with a twisting motion.',
+ 'Crunch en amenant le coude opposé au genou. Cible les obliques avec un mouvement de torsion.',
+ 'core', 'beginner'),
+
+('Hanging Pike', 'Pike suspendu',
+ 'Hang from bar, raise straight legs to touch the bar. Extreme core strength exercise.',
+ 'Suspendu à une barre, levez les jambes tendues jusqu''à toucher la barre. Exercice de force extrême des abdos.',
+ 'core', 'advanced'),
+
+('Tuck Crunch', 'Crunch groupé',
+ 'Simultaneously bring knees and shoulders together in a tucking motion. Full ab engagement.',
+ 'Amenez simultanément genoux et épaules l''un vers l''autre. Engagement complet des abdos.',
+ 'core', 'beginner'),
+
+('Leg Pull-In', 'Tirage de jambes',
+ 'Seated on bench edge, extend legs out and pull knees to chest. Lower ab focus.',
+ 'Assis au bord d''un banc, étendez les jambes et ramenez les genoux à la poitrine. Focus bas des abdos.',
+ 'core', 'beginner'),
+
+('Spider Crawl', 'Rampement araignée',
+ 'From plank position, bring knee to elbow on the same side while crawling forward.',
+ 'En position de planche, amenez le genou au coude du même côté en rampant vers l''avant.',
+ 'core', 'beginner'),
+
+('Bent-Knee Hip Raise', 'Relevé de hanches genoux pliés',
+ 'Lie on back, raise hips off ground by contracting lower abs with knees bent.',
+ 'Allongé sur le dos, soulevez les hanches en contractant le bas des abdos, genoux pliés.',
+ 'core', 'beginner');
+
+-- ============================================
+-- ADDITIONAL BACK EXERCISES (from free-exercise-db)
+-- ============================================
+
+INSERT INTO exercises (name_en, name_fr, description_en, description_fr, muscle_group, difficulty) VALUES
+('V-Bar Pull-up', 'Traction prise en V',
+ 'Pull-up using a V-bar attachment for a neutral close grip. Great for back thickness.',
+ 'Traction avec une prise en V neutre et serrée. Excellent pour l''épaisseur du dos.',
+ 'back', 'intermediate'),
+
+('Superman', 'Superman',
+ 'Lie face down, simultaneously raise arms and legs off the ground. Strengthens lower back.',
+ 'Allongé face au sol, levez simultanément bras et jambes du sol. Renforce le bas du dos.',
+ 'back', 'beginner'),
+
+('Hyperextension', 'Hyperextension',
+ 'Bend forward at the hips and raise torso back to straight. Lower back strengthening exercise.',
+ 'Penchez-vous en avant au niveau des hanches et relevez le torse. Exercice de renforcement du bas du dos.',
+ 'back', 'intermediate');
+
+-- ============================================
+-- ADDITIONAL LEGS EXERCISES (from free-exercise-db)
+-- ============================================
+
+INSERT INTO exercises (name_en, name_fr, description_en, description_fr, muscle_group, difficulty) VALUES
+('Flutter Kicks', 'Battements de jambes',
+ 'Lie on back, alternate raising each leg in a small kicking motion. Works hip flexors and lower abs.',
+ 'Allongé sur le dos, alternez de petits battements de jambes. Travaille les fléchisseurs et le bas des abdos.',
+ 'legs', 'beginner'),
+
+('Glute Kickback', 'Extension fessier',
+ 'On all fours, extend one leg straight back and up. Isolates the glutes.',
+ 'À quatre pattes, étendez une jambe droite vers l''arrière et le haut. Isole les fessiers.',
+ 'legs', 'beginner'),
+
+('Natural Glute Ham Raise', 'Relevé fessier-ischio naturel',
+ 'Kneel with feet anchored, lower torso forward under control. Extreme hamstring exercise.',
+ 'À genoux pieds ancrés, descendez le torse vers l''avant sous contrôle. Exercice extrême pour les ischio-jambiers.',
+ 'legs', 'intermediate'),
+
+('Knee Tuck Jump', 'Saut genoux poitrine',
+ 'Jump vertically and tuck knees to chest at peak height. Explosive power exercise.',
+ 'Sautez verticalement et ramenez les genoux à la poitrine en haut. Exercice de puissance explosive.',
+ 'legs', 'beginner'),
+
+('Split Jump', 'Fente sautée',
+ 'From lunge position, jump and switch legs in the air. Plyometric leg power.',
+ 'Depuis une position de fente, sautez et changez de jambe en l''air. Puissance plyométrique des jambes.',
+ 'legs', 'intermediate'),
+
+('Bench Jump', 'Saut sur banc',
+ 'Jump onto an elevated surface with both feet, step down and repeat. Lower body power.',
+ 'Sautez sur une surface surélevée à pieds joints, redescendez et répétez. Puissance du bas du corps.',
+ 'legs', 'intermediate'),
+
+('Standing Long Jump', 'Saut en longueur debout',
+ 'Jump forward as far as possible from a standing position. Tests explosive leg power.',
+ 'Sautez le plus loin possible depuis la position debout. Teste la puissance explosive des jambes.',
+ 'legs', 'beginner'),
+
+('Star Jump', 'Saut étoile',
+ 'Jump spreading arms and legs into a star shape at peak height.',
+ 'Sautez en écartant bras et jambes en forme d''étoile au point le plus haut.',
+ 'legs', 'beginner'),
+
+('Lateral Bound', 'Bond latéral',
+ 'Jump sideways from one leg to the other. Builds lateral power and stability.',
+ 'Sautez latéralement d''une jambe à l''autre. Développe la puissance latérale et la stabilité.',
+ 'legs', 'beginner');
+
+-- ============================================
+-- ADDITIONAL ARMS EXERCISES (from free-exercise-db)
+-- ============================================
+
+INSERT INTO exercises (name_en, name_fr, description_en, description_fr, muscle_group, difficulty) VALUES
+('Body Tricep Press', 'Extension triceps au sol',
+ 'From plank position, lower forearms to the ground and press back up. Bodyweight tricep isolation.',
+ 'En position de planche, descendez les avant-bras au sol et remontez. Isolation des triceps au poids du corps.',
+ 'arms', 'beginner'),
+
+('Body-Up', 'Body-up',
+ 'From forearm plank, explosively push up to full arm plank. Tricep and shoulder power.',
+ 'De la planche sur avant-bras, poussez explosif vers la planche bras tendus. Puissance triceps et épaules.',
+ 'arms', 'intermediate');
+
+-- ============================================
+-- ADDITIONAL CHEST EXERCISES (from free-exercise-db)
+-- ============================================
+
+INSERT INTO exercises (name_en, name_fr, description_en, description_fr, muscle_group, difficulty) VALUES
+('Clock Push-Up', 'Pompe horloge',
+ 'Perform push-ups moving hands around in a clock pattern. Hits chest from all angles.',
+ 'Faites des pompes en déplaçant les mains dans un mouvement d''horloge. Travaille la poitrine sous tous les angles.',
+ 'chest', 'intermediate'),
+
+('Single-Arm Push-Up', 'Pompe à un bras',
+ 'Push-up performed on one arm. Requires extreme strength and stability.',
+ 'Pompe effectuée sur un seul bras. Demande une force et une stabilité extrêmes.',
+ 'chest', 'advanced'),
+
+('Push-Up to Side Plank', 'Pompe vers planche latérale',
+ 'Perform a push-up then rotate into a side plank. Combines chest and core work.',
+ 'Faites une pompe puis tournez en planche latérale. Combine travail des pectoraux et des abdos.',
+ 'chest', 'intermediate');
+
+-- ============================================
 -- SUMMARY
 -- ============================================
--- Total exercises: 68
--- Chest: 10
--- Back: 10
+-- Total exercises: 95
+-- Chest: 13
+-- Back: 13
 -- Shoulders: 8
--- Arms: 8
--- Core: 12
--- Legs: 12
+-- Arms: 10
+-- Core: 22
+-- Legs: 21
 -- Full Body: 8
+-- (Additional 27 exercises from free-exercise-db, Unlicense)

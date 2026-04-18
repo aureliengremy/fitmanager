@@ -25,14 +25,19 @@ import {
 import { useClient, useRemoveClient, useAssignProgram } from '@/hooks/use-clients';
 import { useProgram } from '@/hooks/use-programs';
 import { useClientWorkoutHistory } from '@/hooks/use-workout-history';
+import { useCoachProfile } from '@/hooks/use-coach-profile';
+import { toDisplayWeight } from '@/lib/weight-converter';
 import { ProgramPicker } from '@/components/features/program/ProgramPicker';
 import { COACH_ROUTES, buildRoute } from '@/router';
+import type { PreferredUnit } from '@/types/database';
 
 export default function ClientDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { data: client, isLoading, error } = useClient(id);
+  const { profile: coachProfile } = useCoachProfile();
+  const unit: PreferredUnit = (coachProfile?.preferred_unit as PreferredUnit) ?? 'kg';
   const { program: assignedProgram, isLoading: programLoading } = useProgram(client?.program_id ?? undefined);
   const removeClient = useRemoveClient();
   const assignProgram = useAssignProgram();
@@ -331,6 +336,12 @@ export default function ClientDetail() {
                       </span>
                       <span>•</span>
                       <span>{entry.setsLogged} {t('clients.detail.sets')}</span>
+                      {entry.totalVolumeKg > 0 && (
+                        <>
+                          <span>•</span>
+                          <span>{Math.round(toDisplayWeight(entry.totalVolumeKg, unit) ?? 0).toLocaleString()} {t(`units.${unit}`)}</span>
+                        </>
+                      )}
                     </div>
                   </div>
 

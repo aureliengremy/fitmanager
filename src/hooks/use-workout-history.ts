@@ -15,11 +15,14 @@ export interface WorkoutHistoryEntry {
   exercisesCompleted: number;
   totalExercises: number;
   setsLogged: number;
+  totalVolumeKg: number; // total volume in kg (sum of weight_kg * reps)
   isComplete: boolean;
 }
 
 interface RawLogEntry {
   completed_at: string;
+  weight_kg: number | null;
+  reps_completed: number;
   session_exercise_id: string;
   session_exercises: {
     id: string;
@@ -41,6 +44,7 @@ function processLogsToHistory(logs: RawLogEntry[]): WorkoutHistoryEntry[] {
     date: string;
     sessionId: string;
     sessionName: string;
+    totalVolumeKg: number;
     exerciseSets: Map<string, { logged: number; target: number }>;
   }>();
 
@@ -58,6 +62,7 @@ function processLogsToHistory(logs: RawLogEntry[]): WorkoutHistoryEntry[] {
         date,
         sessionId,
         sessionName,
+        totalVolumeKg: 0,
         exerciseSets: new Map(),
       });
     }
@@ -67,6 +72,11 @@ function processLogsToHistory(logs: RawLogEntry[]): WorkoutHistoryEntry[] {
       session.exerciseSets.set(exerciseId, { logged: 0, target: targetSets });
     }
     session.exerciseSets.get(exerciseId)!.logged++;
+
+    // Accumulate volume (weight * reps)
+    if (log.weight_kg != null) {
+      session.totalVolumeKg += log.weight_kg * log.reps_completed;
+    }
   }
 
   // Convert to array and calculate stats
@@ -90,6 +100,7 @@ function processLogsToHistory(logs: RawLogEntry[]): WorkoutHistoryEntry[] {
       exercisesCompleted,
       totalExercises: session.exerciseSets.size,
       setsLogged: totalSetsLogged,
+      totalVolumeKg: Math.round(session.totalVolumeKg),
       isComplete: exercisesCompleted === session.exerciseSets.size,
     });
   }
@@ -123,6 +134,8 @@ export function useWorkoutHistory() {
         .from('performance_logs')
         .select(`
           completed_at,
+          weight_kg,
+          reps_completed,
           session_exercise_id,
           session_exercises!inner (
             id,
@@ -159,6 +172,8 @@ export function useClientWorkoutHistory(clientId: string | undefined) {
         .from('performance_logs')
         .select(`
           completed_at,
+          weight_kg,
+          reps_completed,
           session_exercise_id,
           session_exercises!inner (
             id,

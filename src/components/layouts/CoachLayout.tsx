@@ -15,6 +15,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { useCoachProfile } from '@/hooks/use-coach-profile';
 import { Button } from '@/components/ui/button';
 import { OfflineIndicator } from '@/components/shared/OfflineIndicator';
+import { ErrorBoundary } from '@/components/errors/ErrorBoundary';
 
 const navItems = [
   { href: COACH_ROUTES.DASHBOARD, labelKey: 'nav.dashboard', icon: LayoutDashboard },
@@ -103,7 +104,9 @@ export default function CoachLayout() {
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-6">
-        <Outlet />
+        <ErrorBoundary>
+          <Outlet />
+        </ErrorBoundary>
       </main>
     </div>
   );

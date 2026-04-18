@@ -3,28 +3,43 @@
 // Story 2.3: Search Exercises by Name
 // Story 2.4: Filter Exercises by Muscle Group
 // Story 2.5: View Exercise Details
+// Coach Exercise CRUD: Create, Edit, Delete custom exercises
 
 import { useState, useMemo, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RefreshCw, Search, X } from 'lucide-react';
+import { Plus, RefreshCw, Search, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ExerciseCard, MuscleGroupFilter, ExerciseDetailDialog } from '@/components/features/exercise';
+import { ExerciseCard, MuscleGroupFilter, EquipmentFilter, ExerciseDetailDialog, ExerciseFormDialog } from '@/components/features/exercise';
+import type { ExerciseFormData } from '@/components/features/exercise';
 import { useExercises } from '@/hooks/use-exercises';
+import { useExerciseCrud } from '@/hooks/use-exercise-crud';
+import { useAuth } from '@/hooks/use-auth';
 import { useDebounce } from '@/hooks/use-debounce';
-import type { MuscleGroup, Exercise } from '@/types/database';
+import type { MuscleGroup, Equipment, Exercise } from '@/types/database';
 
 export default function CoachExercises() {
   const { t } = useTranslation();
+  const { user } = useAuth();
   const { exercises, isLoading, error, refetch } = useExercises();
+  const { createExercise, isCreating, updateExercise, isUpdating, deleteExercise, isDeleting } = useExerciseCrud();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedMuscleGroups, setSelectedMuscleGroups] = useState<MuscleGroup[]>([]);
+  const [selectedEquipment, setSelectedEquipment] = useState<Equipment[]>([]);
   const [selectedExercise, setSelectedExercise] = useState<Exercise | null>(null);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingExercise, setEditingExercise] = useState<Exercise | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const debouncedSearch = useDebounce(searchQuery, 300);
+
+  // Check if the current user owns an exercise
+  const isExerciseOwner = useCallback(
+    (exercise: Exercise) => !!user?.id && exercise.coach_id === user.id,
+    [user?.id]
+  );
 
   // Open exercise detail dialog
   const openExerciseDetail = useCallback((exercise: Exercise) => {
@@ -44,7 +59,81 @@ export default function CoachExercises() {
     setSelectedMuscleGroups([]);
   }, []);
 
-  // Filter exercises based on muscle groups and search term
+  // Toggle equipment selection
+  const toggleEquipment = useCallback((eq: Equipment) => {
+    setSelectedEquipment((prev) =>
+      prev.includes(eq) ? prev.filter((e) => e !== eq) : [...prev, eq]
+    );
+  }, []);
+
+  // Clear all equipment filters
+  const clearEquipmentFilters = useCallback(() => {
+    setSelectedEquipment([]);
+  }, []);
+
+  // Open form dialog for creating
+  const handleNewExercise = useCallback(() => {
+    setEditingExercise(null);
+    setIsFormOpen(true);
+  }, []);
+
+  // Open form dialog for editing (from detail dialog)
+  const handleEditExercise = useCallback((exercise: Exercise) => {
+    setIsDetailOpen(false);
+    setEditingExercise(exercise);
+    setIsFormOpen(true);
+  }, []);
+
+  // Handle form submission (create or update)
+  const handleFormSubmit = useCallback(
+    async (data: ExerciseFormData) => {
+      try {
+        if (editingExercise) {
+          await updateExercise({
+            id: editingExercise.id,
+            data: {
+              name_en: data.name_en,
+              name_fr: data.name_fr,
+              description_en: data.description_en || null,
+              description_fr: data.description_fr || null,
+              muscle_group: data.muscle_group,
+              difficulty: data.difficulty,
+            },
+          });
+        } else {
+          await createExercise({
+            name_en: data.name_en,
+            name_fr: data.name_fr,
+            description_en: data.description_en || null,
+            description_fr: data.description_fr || null,
+            muscle_group: data.muscle_group,
+            difficulty: data.difficulty,
+          });
+        }
+        setIsFormOpen(false);
+        setEditingExercise(null);
+      } catch {
+        // Error is handled by TanStack Query - mutation state shows error
+      }
+    },
+    [editingExercise, createExercise, updateExercise]
+  );
+
+  // Handle delete (from detail dialog)
+  const handleDeleteExercise = useCallback(
+    async (exercise: Exercise) => {
+      try {
+        await deleteExercise(exercise.id);
+        setIsDetailOpen(false);
+        setSelectedExercise(null);
+      } catch {
+        // Error is handled by TanStack Query
+      }
+    },
+    [deleteExercise]
+  );
+
+  // Filter exercises based on muscle groups, equipment and search term
   const filteredExercises = useMemo(() => {
     let result = exercises;
 
@@ -52,6 +141,13 @@ export default function CoachExercises() {
     if (selectedMuscleGroups.length > 0) {
       result = result.filter((ex) =>
         selectedMuscleGroups.includes(ex.muscle_group as MuscleGroup)
+      );
+    }
+
+    // Apply equipment filter (OR logic)
+    if (selectedEquipment.length > 0) {
+      result = result.filter((ex) =>
+        selectedEquipment.includes(ex.equipment as Equipment)
       );
     }
 
@@ -66,26 +162,32 @@ export default function CoachExercises() {
     }
 
     return result;
-  }, [exercises, selectedMuscleGroups, debouncedSearch]);
+  }, [exercises, selectedMuscleGroups, selectedEquipment, debouncedSearch]);
 
   const hasSearchQuery = debouncedSearch.trim().length > 0;
-  const hasFilters = hasSearchQuery || selectedMuscleGroups.length > 0;
+  const hasFilters = hasSearchQuery || selectedMuscleGroups.length > 0 || selectedEquipment.length > 0;
   const showNoResults = !isLoading && !error && hasFilters && filteredExercises.length === 0;
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold">{t('exercises.title')}</h1>
-        {!isLoading && !error && (
-          <p className="text-muted-foreground">
-            {hasFilters
-              ? t('exercises.countFiltered', {
-                  count: filteredExercises.length,
-                  total: exercises.length,
-                })
-              : t('exercises.count', { count: exercises.length })}
-          </p>
-        )}
+      <div className="flex items-start justify-between">
+        <div>
+          <h1 className="text-3xl font-bold">{t('exercises.title')}</h1>
+          {!isLoading && !error && (
+            <p className="text-muted-foreground">
+              {hasFilters
+                ? t('exercises.countFiltered', {
+                    count: filteredExercises.length,
+                    total: exercises.length,
+                  })
+                : t('exercises.count', { count: exercises.length })}
+            </p>
+          )}
+        </div>
+        <Button onClick={handleNewExercise}>
+          <Plus className="mr-2 h-4 w-4" />
+          {t('exercises.form.newExercise')}
+        </Button>
       </div>
 
       {/* Search and Filters */}
@@ -124,6 +226,13 @@ export default function CoachExercises() {
             selectedGroups={selectedMuscleGroups}
             onToggle={toggleMuscleGroup}
             onClear={clearMuscleGroupFilters}
+          />
+
+          {/* Equipment Filters */}
+          <EquipmentFilter
+            selectedEquipment={selectedEquipment}
+            onToggle={toggleEquipment}
+            onClear={clearEquipmentFilters}
           />
         </div>
       )}
@@ -189,6 +298,19 @@ export default function CoachExercises() {
         exercise={selectedExercise}
         open={isDetailOpen}
         onOpenChange={setIsDetailOpen}
+        isOwner={selectedExercise ? isExerciseOwner(selectedExercise) : false}
+        onEdit={handleEditExercise}
+        onDelete={handleDeleteExercise}
+        isDeleting={isDeleting}
+      />
+
+      {/* Exercise Form Dialog (Create/Edit) */}
+      <ExerciseFormDialog
+        open={isFormOpen}
+        onOpenChange={setIsFormOpen}
+        onSubmit={handleFormSubmit}
+        exercise={editingExercise}
+        isLoading={isCreating || isUpdating}
       />
 
       {/* Empty State (no exercises in database) */}

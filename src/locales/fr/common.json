@@ -121,7 +121,61 @@
     },
     "errors": {
       "loadFailed": "Échec du chargement des exercices"
-    }
+    },
+    "form": {
+      "newExercise": "Nouvel exercice",
+      "createTitle": "Créer un exercice",
+      "createDescription": "Ajoutez un exercice personnalisé à votre bibliothèque",
+      "editTitle": "Modifier l'exercice",
+      "editDescription": "Mettez à jour les détails de cet exercice",
+      "nameEn": "Nom (anglais)",
+      "nameEnPlaceholder": "ex : Push-ups",
+      "nameFr": "Nom (français)",
+      "nameFrPlaceholder": "ex : Pompes",
+      "descriptionEn": "Description (anglais)",
+      "descriptionEnPlaceholder": "Décrivez l'exercice en anglais",
+      "descriptionFr": "Description (français)",
+      "descriptionFrPlaceholder": "Décrivez l'exercice en français",
+      "muscleGroup": "Groupe musculaire",
+      "difficulty": "Difficulté",
+      "optional": "optionnel",
+      "create": "Créer l'exercice",
+      "creating": "Création...",
+      "saving": "Enregistrement...",
+      "created": "Exercice créé avec succès",
+      "updated": "Exercice mis à jour avec succès",
+      "deleted": "Exercice supprimé avec succès",
+      "deleting": "Suppression...",
+      "confirmDelete": "Êtes-vous sûr de vouloir supprimer cet exercice ? Cette action est irréversible.",
+      "custom": "Personnalisé",
+      "errors": {
+        "nameEnRequired": "Le nom en anglais est requis",
+        "nameFrRequired": "Le nom en français est requis",
+        "muscleGroupRequired": "Le groupe musculaire est requis",
+        "difficultyRequired": "La difficulté est requise",
+        "createFailed": "Échec de la création de l'exercice",
+        "updateFailed": "Échec de la mise à jour de l'exercice",
+        "deleteFailed": "Échec de la suppression de l'exercice"
+      }
+    },
+    "filterByEquipment": "Filtrer par équipement",
+    "equipment": {
+      "title": "Équipement",
+      "body_only": "Poids du corps",
+      "kettlebell": "Kettlebell",
+      "pull_up_bar": "Barre de traction",
+      "resistance_band": "Élastique",
+      "dumbbell": "Haltère",
+      "barbell": "Barre",
+      "bench": "Banc",
+      "rings": "Anneaux",
+      "parallettes": "Parallettes",
+      "jump_rope": "Corde à sauter",
+      "medicine_ball": "Médecine-ball",
+      "trx": "TRX"
+    },
+    "video": "Démonstration",
+    "noVideo": "Aucune vidéo disponible"
   },
   "programs": {
     "title": "Programmes",
@@ -279,7 +333,8 @@
     "completion": "Complétion",
     "perfectSession": "Séance parfaite ! Vous avez tout complété.",
     "goodEffort": "Bel effort ! Continuez à progresser.",
-    "backToHome": "Retour à l'accueil"
+    "backToHome": "Retour à l'accueil",
+    "totalVolume": "Volume total"
   },
   "sessionPreview": {
     "title": "Aperçu de la séance",

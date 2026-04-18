@@ -5,7 +5,9 @@
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Trophy, Clock, Dumbbell, Target } from 'lucide-react';
+import { Trophy, Clock, Dumbbell, Target, Weight } from 'lucide-react';
+import type { PreferredUnit } from '@/types/database';
+import { toDisplayWeight } from '@/lib/weight-converter';
 
 interface SessionSummaryProps {
   sessionName: string;
@@ -13,6 +15,8 @@ interface SessionSummaryProps {
   exercisesCompleted: number;
   totalExercises: number;
   setsLogged: number;
+  totalVolumeKg?: number; // total volume in kg (weight * reps)
+  unit?: PreferredUnit;
   onFinish: () => void;
 }
 
@@ -22,9 +26,12 @@ export function SessionSummary({
   exercisesCompleted,
   totalExercises,
   setsLogged,
+  totalVolumeKg = 0,
+  unit = 'kg',
   onFinish,
 }: SessionSummaryProps) {
   const { t } = useTranslation();
+  const displayVolume = toDisplayWeight(totalVolumeKg, unit) ?? 0;
 
   // Format duration as mm:ss or h:mm:ss
   const formatDuration = (seconds: number): string => {
@@ -93,6 +100,23 @@ export function SessionSummary({
             </div>
           </CardContent>
         </Card>
+
+        {/* Total Volume */}
+        {totalVolumeKg > 0 && (
+          <Card>
+            <CardContent className="p-4 flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-red-100 dark:bg-red-900/30">
+                <Weight className="h-5 w-5 text-red-500" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold">
+                  {Math.round(displayVolume).toLocaleString()} <span className="text-sm font-normal">{t(`units.${unit}`)}</span>
+                </p>
+                <p className="text-xs text-muted-foreground">{t('sessionSummary.totalVolume')}</p>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Completion */}
         <Card>

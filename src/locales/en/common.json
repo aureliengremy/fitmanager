@@ -121,7 +121,61 @@
     },
     "errors": {
       "loadFailed": "Failed to load exercises"
-    }
+    },
+    "form": {
+      "newExercise": "New Exercise",
+      "createTitle": "Create Exercise",
+      "createDescription": "Add a new custom exercise to your library",
+      "editTitle": "Edit Exercise",
+      "editDescription": "Update this exercise's details",
+      "nameEn": "Name (English)",
+      "nameEnPlaceholder": "e.g., Push-ups",
+      "nameFr": "Name (French)",
+      "nameFrPlaceholder": "e.g., Pompes",
+      "descriptionEn": "Description (English)",
+      "descriptionEnPlaceholder": "Describe the exercise in English",
+      "descriptionFr": "Description (French)",
+      "descriptionFrPlaceholder": "Describe the exercise in French",
+      "muscleGroup": "Muscle Group",
+      "difficulty": "Difficulty",
+      "optional": "optional",
+      "create": "Create Exercise",
+      "creating": "Creating...",
+      "saving": "Saving...",
+      "created": "Exercise created successfully",
+      "updated": "Exercise updated successfully",
+      "deleted": "Exercise deleted successfully",
+      "deleting": "Deleting...",
+      "confirmDelete": "Are you sure you want to delete this exercise? This action cannot be undone.",
+      "custom": "Custom",
+      "errors": {
+        "nameEnRequired": "English name is required",
+        "nameFrRequired": "French name is required",
+        "muscleGroupRequired": "Muscle group is required",
+        "difficultyRequired": "Difficulty is required",
+        "createFailed": "Failed to create exercise",
+        "updateFailed": "Failed to update exercise",
+        "deleteFailed": "Failed to delete exercise"
+      }
+    },
+    "filterByEquipment": "Filter by equipment",
+    "equipment": {
+      "title": "Equipment",
+      "body_only": "Body Only",
+      "kettlebell": "Kettlebell",
+      "pull_up_bar": "Pull-up Bar",
+      "resistance_band": "Resistance Band",
+      "dumbbell": "Dumbbell",
+      "barbell": "Barbell",
+      "bench": "Bench",
+      "rings": "Rings",
+      "parallettes": "Parallettes",
+      "jump_rope": "Jump Rope",
+      "medicine_ball": "Medicine Ball",
+      "trx": "TRX"
+    },
+    "video": "Demonstration",
+    "noVideo": "No video available"
   },
   "programs": {
     "title": "Programs",
@@ -279,7 +333,8 @@
     "completion": "Completion",
     "perfectSession": "Perfect session! You completed every exercise.",
     "goodEffort": "Great effort! Keep pushing towards your goals.",
-    "backToHome": "Back to Home"
+    "backToHome": "Back to Home",
+    "totalVolume": "Total Volume"
   },
   "sessionPreview": {
     "title": "Session Preview",

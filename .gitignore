@@ -12,9 +12,13 @@ dist
 dist-ssr
 
 # Environment files
+.env
 .env.local
 .env.*.local
 *.local
+
+# Test accounts
+TEST_ACCOUNTS.md
 
 # Editor directories and files
 .vscode/*
