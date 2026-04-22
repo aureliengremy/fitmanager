@@ -131,15 +131,21 @@ export function ExerciseDetailDialog({
         </div>
 
         <DialogFooter className="flex-col sm:flex-row gap-2">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="text-muted-foreground sm:mr-auto"
-            onClick={() => setIsReportOpen(true)}
-          >
-            <AlertTriangle className="mr-2 h-4 w-4" />
-            {t('exercises.report.button')}
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-muted-foreground sm:mr-auto h-8 w-8"
+                onClick={() => setIsReportOpen(true)}
+              >
+                <AlertTriangle className="h-4 w-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>{t('exercises.report.button')}</p>
+            </TooltipContent>
+          </Tooltip>
           {isOwner && (
             <>
               <Button
