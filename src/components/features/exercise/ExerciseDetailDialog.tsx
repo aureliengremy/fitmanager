@@ -3,8 +3,9 @@
 // Displays full exercise details in a modal dialog
 // Coach Exercise CRUD: Edit/Delete actions for coach's own exercises
 
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { AlertTriangle, Pencil, Plus, Trash2 } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -22,6 +23,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import type { Exercise } from '@/types/database';
 import { ExerciseAnimation } from './ExerciseAnimation';
+import { ReportExerciseDialog } from './ReportExerciseDialog';
 
 // Valid muscle groups from database schema
 const VALID_MUSCLE_GROUPS = ['chest', 'back', 'shoulders', 'arms', 'core', 'legs', 'full_body'] as const;
@@ -52,6 +54,7 @@ export function ExerciseDetailDialog({
   isDeleting = false,
 }: ExerciseDetailDialogProps) {
   const { t, i18n } = useTranslation();
+  const [isReportOpen, setIsReportOpen] = useState(false);
 
   if (!exercise) return null;
 
@@ -128,6 +131,15 @@ export function ExerciseDetailDialog({
         </div>
 
         <DialogFooter className="flex-col sm:flex-row gap-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground sm:mr-auto"
+            onClick={() => setIsReportOpen(true)}
+          >
+            <AlertTriangle className="mr-2 h-4 w-4" />
+            {t('exercises.report.button')}
+          </Button>
           {isOwner && (
             <>
               <Button
@@ -166,6 +178,13 @@ export function ExerciseDetailDialog({
           )}
         </DialogFooter>
       </DialogContent>
+
+      <ReportExerciseDialog
+        exerciseId={exercise.id}
+        exerciseName={name}
+        open={isReportOpen}
+        onOpenChange={setIsReportOpen}
+      />
     </Dialog>
   );
 }

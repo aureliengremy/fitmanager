@@ -341,6 +341,44 @@ export type Database = {
           }
         ]
       }
+      exercise_reports: {
+        Row: {
+          id: string
+          exercise_id: string
+          reporter_id: string
+          category: string
+          description: string | null
+          status: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          exercise_id: string
+          reporter_id: string
+          category: string
+          description?: string | null
+          status?: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          exercise_id?: string
+          reporter_id?: string
+          category?: string
+          description?: string | null
+          status?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'exercise_reports_exercise_id_fkey'
+            columns: ['exercise_id']
+            isOneToOne: false
+            referencedRelation: 'exercises'
+            referencedColumns: ['id']
+          }
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -373,6 +411,10 @@ export type Program = Tables<'programs'>
 export type WorkoutSession = Tables<'workout_sessions'>
 export type SessionExercise = Tables<'session_exercises'>
 export type PerformanceLog = Tables<'performance_logs'>
+export type ExerciseReport = Tables<'exercise_reports'>
+
+// Report categories
+export type ReportCategory = 'unclear_illustration' | 'wrong_name' | 'wrong_description' | 'wrong_muscle_group' | 'other'
 
 // Muscle group enum values
 export type MuscleGroup =

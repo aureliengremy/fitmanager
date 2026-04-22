@@ -24,7 +24,8 @@
     "signOut": "Sign Out",
     "retry": "Retry",
     "clear": "Clear",
-    "clearFilters": "Clear filters"
+    "clearFilters": "Clear filters",
+    "close": "Close"
   },
   "errors": {
     "generic": "Something went wrong",
@@ -175,7 +176,27 @@
       "trx": "TRX"
     },
     "video": "Demonstration",
-    "noVideo": "No video available"
+    "noVideo": "No video available",
+    "report": {
+      "button": "Report a problem",
+      "title": "Report a Problem",
+      "description": "Report an issue with \"{{name}}\"",
+      "categoryLabel": "What's the problem?",
+      "detailsLabel": "Additional details",
+      "detailsPlaceholder": "Describe the issue...",
+      "optional": "optional",
+      "submit": "Submit Report",
+      "submitting": "Submitting...",
+      "submitted": "Report Submitted",
+      "thankYou": "Thank you for your feedback. We'll review it shortly.",
+      "categories": {
+        "unclear_illustration": "Unclear illustration — movement not visible",
+        "wrong_name": "Wrong exercise name",
+        "wrong_description": "Incorrect description",
+        "wrong_muscle_group": "Wrong muscle group",
+        "other": "Other issue"
+      }
+    }
   },
   "programs": {
     "title": "Programs",

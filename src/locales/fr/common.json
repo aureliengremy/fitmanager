@@ -24,7 +24,8 @@
     "signOut": "Se déconnecter",
     "retry": "Réessayer",
     "clear": "Effacer",
-    "clearFilters": "Effacer les filtres"
+    "clearFilters": "Effacer les filtres",
+    "close": "Fermer"
   },
   "errors": {
     "generic": "Une erreur est survenue",
@@ -175,7 +176,27 @@
       "trx": "TRX"
     },
     "video": "Démonstration",
-    "noVideo": "Aucune vidéo disponible"
+    "noVideo": "Aucune vidéo disponible",
+    "report": {
+      "button": "Signaler un problème",
+      "title": "Signaler un problème",
+      "description": "Signaler un problème avec « {{name}} »",
+      "categoryLabel": "Quel est le problème ?",
+      "detailsLabel": "Détails supplémentaires",
+      "detailsPlaceholder": "Décrivez le problème...",
+      "optional": "optionnel",
+      "submit": "Envoyer le signalement",
+      "submitting": "Envoi...",
+      "submitted": "Signalement envoyé",
+      "thankYou": "Merci pour votre retour. Nous examinerons cela rapidement.",
+      "categories": {
+        "unclear_illustration": "Illustration peu claire — mouvement non visible",
+        "wrong_name": "Mauvais nom d'exercice",
+        "wrong_description": "Description incorrecte",
+        "wrong_muscle_group": "Mauvais groupe musculaire",
+        "other": "Autre problème"
+      }
+    }
   },
   "programs": {
     "title": "Programmes",
