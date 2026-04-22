@@ -131,13 +131,14 @@ export function ExerciseDetailDialog({
         </div>
 
         <DialogFooter className="flex-col sm:flex-row gap-2">
-          <Tooltip>
+          <Tooltip delayDuration={300}>
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
                 className="text-muted-foreground sm:mr-auto h-8 w-8"
                 onClick={() => setIsReportOpen(true)}
+                tabIndex={-1}
               >
                 <AlertTriangle className="h-4 w-4" />
               </Button>
