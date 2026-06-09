@@ -20,6 +20,9 @@ dist-ssr
 # Test accounts
 TEST_ACCOUNTS.md
 
+# Supabase CLI temp files
+supabase/.temp/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

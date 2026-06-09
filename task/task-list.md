@@ -1,27 +1,35 @@
-# Prochaines étapes recommandées
+# FitManager v2 — Suivi
 
-- [x] **Sécurité** : `.env` ajouté au `.gitignore` (jamais commité dans l'historique)
-- [x] **Tests** : Vitest + React Testing Library installés, 44 tests (debounce, query-keys, validators, weight-converter)
-- [x] **ErrorBoundary** : composant ErrorBoundary global + scoped (CoachLayout, ClientLayout)
-- [x] **Conversion d'unités** : logique kg/lbs implémentée (weight-converter, SetLogger, ActiveWorkout, migration SQL)
-- [x] **Types auto-générés** : CLI Supabase installé, script `db:gen-types`, fix ClientStatus + preferred_unit
-- [x] **ExerciseDB analysé** : AGPL-3.0 incompatible usage commercial → recommandation free-exercise-db (Unlicense)
+## Terminé
 
-## Prochaines étapes
+- [x] **Sécurité** : `.env` dans `.gitignore`
+- [x] **Tests** : Vitest + RTL, 92 tests (SetLogger, hooks, validators, weight-converter)
+- [x] **ErrorBoundary** : global + scoped (CoachLayout, ClientLayout)
+- [x] **Conversion d'unités** : kg/lbs (weight-converter, SetLogger, ActiveWorkout, migration)
+- [x] **Types auto-générés** : CLI Supabase, script `db:gen-types`
+- [x] **free-exercise-db** : 95 exercices body weight + 37 équipement, bilingue EN/FR
+- [x] **Client Settings** : UnitSwitcher fonctionnel
+- [x] **CRUD exercices coach** : créer/éditer/supprimer ses exercices custom
+- [x] **SessionSummary** : poids dans l'unité préférée du client
+- [x] **Coach Dashboard** : poids dans l'unité du coach
+- [x] **Équipements** : 12 types (kettlebell, barre, élastique…), filtre UI, 37 exercices
+- [x] **Images exercices** : animation flip-book depuis free-exercise-db (82 exercices mappés)
+- [x] **Signalement exercices** : bouton report avec catégories (illustration, nom, description…)
+- [x] **Vidéos** : schema DB prêt (video_url, thumbnail_url), composant lecteur, planning technique
 
-- [x] **Client Settings** : brancher le UnitSwitcher fonctionnel côté client (page Settings)
-- [x] **Exécuter migration SQL** : `00006_client_preferred_unit.sql` sur Supabase
-- [x] **free-exercise-db** : importer les exercices "body weight", traduire en FR, injecter en seed
-- [x] **CRUD exercices coach** : permettre aux coachs de créer leurs propres exercices
-- [x] **Tests Phase 2+** : couvrir SetLogger, hooks complexes (use-session-exercises, use-performance-logs) — 92 tests
-- [x] **SessionSummary** : afficher les poids dans l'unité préférée du client
-- [x] **Coach Dashboard** : afficher les poids des clients dans l'unité du coach
-- [x] **Équipements & exercices associés** : ajouter les équipements (kettlebell, barre de traction, élastique…) et les exercices correspondants
-- [x] **Vidéos exercices** : migration DB, composant vidéo, planning technique (voir task/video-feature-plan.md)
+## Migrations SQL exécutées
 
-## Migrations SQL à exécuter sur Supabase
+- [x] `00006_client_preferred_unit.sql`
+- [x] `00007_coach_custom_exercises.sql`
+- [x] `00008_equipment.sql`
+- [x] `00009_exercise_videos.sql`
+- [x] `00010_exercise_images.sql`
+- [x] `00011_exercise_reports.sql`
+- [x] `seed.sql` (95 exercices) + `seed_equipment_exercises.sql` (37 exercices)
 
-- [ ] `00007_coach_custom_exercises.sql` — coach_id + RLS pour CRUD exercices
-- [ ] `00008_equipment.sql` — colonne equipment + mise à jour exercices barre de traction
-- [ ] `00009_exercise_videos.sql` — colonnes video_url + thumbnail_url
-- [ ] `seed_equipment_exercises.sql` — 37 exercices kettlebell, barre, élastique
+## À faire
+
+- [ ] **Exécuter migration** : `00012_exercise_images_extended.sql` (+22 mappings d'images)
+- [ ] **Vidéos exercices** : uploader des vidéos réelles (Supabase Storage ou CDN)
+- [ ] **Images manquantes** : 50 exercices restants sans illustration (pas d'équivalent fidèle dans free-exercise-db — nécessiterait une source d'images dédiée)
+- [ ] **Tests Phase 3** : couverture des nouveaux composants (ExerciseFormDialog, ReportDialog, EquipmentFilter)
