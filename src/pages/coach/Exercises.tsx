@@ -36,9 +36,10 @@ export default function CoachExercises() {
   const debouncedSearch = useDebounce(searchQuery, 300);
 
   // Check if the current user owns an exercise
+  const userId = user?.id;
   const isExerciseOwner = useCallback(
-    (exercise: Exercise) => !!user?.id && exercise.coach_id === user.id,
-    [user?.id]
+    (exercise: Exercise) => !!userId && exercise.coach_id === userId,
+    [userId]
   );
 
   // Open exercise detail dialog

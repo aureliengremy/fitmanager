@@ -21,7 +21,7 @@ export interface UpcomingSession {
  * Uses the same cycling schedule as useTodaysSession
  */
 export function useUpcomingSessions() {
-  const { data: profile, isLoading: profileLoading, error: profileError } = useMyProfile();
+  const { profile, isLoading: profileLoading, error: profileError } = useMyProfile();
 
   const query = useQuery({
     queryKey: queryKeys.sessions.upcoming(profile?.id ?? ''),

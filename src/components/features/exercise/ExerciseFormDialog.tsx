@@ -29,10 +29,10 @@ const exerciseFormSchema = z.object({
   description_en: z.string().optional(),
   description_fr: z.string().optional(),
   muscle_group: z.enum(MUSCLE_GROUPS, {
-    errorMap: () => ({ message: 'exercises.form.errors.muscleGroupRequired' }),
+    error: 'exercises.form.errors.muscleGroupRequired',
   }),
   difficulty: z.enum(DIFFICULTIES, {
-    errorMap: () => ({ message: 'exercises.form.errors.difficultyRequired' }),
+    error: 'exercises.form.errors.difficultyRequired',
   }),
 });
 

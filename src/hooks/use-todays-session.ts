@@ -28,7 +28,7 @@ interface TodaysSessionResult {
  * Uses a simple cycling schedule: Day N = Session (N % total_sessions)
  */
 export function useTodaysSession() {
-  const { data: profile, isLoading: profileLoading, error: profileError } = useMyProfile();
+  const { profile, isLoading: profileLoading, error: profileError } = useMyProfile();
 
   const query = useQuery({
     queryKey: queryKeys.sessions.today(profile?.id ?? ''),

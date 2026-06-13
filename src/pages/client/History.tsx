@@ -17,7 +17,7 @@ import type { PreferredUnit } from '@/types/database';
 export default function ClientHistory() {
   const { t, i18n } = useTranslation();
   const { data: history, isLoading, error } = useWorkoutHistory();
-  const { data: profile } = useMyProfile();
+  const { profile } = useMyProfile();
   const unit: PreferredUnit = (profile?.preferred_unit as PreferredUnit) ?? 'kg';
 
   // Format date for display

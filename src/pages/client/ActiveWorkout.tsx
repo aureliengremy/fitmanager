@@ -44,7 +44,7 @@ export default function ActiveWorkout() {
 
   // Fetch session data
   const { data: session, isLoading: sessionLoading, error: sessionError } = useClientSession(sessionId);
-  const { data: profile } = useMyProfile();
+  const { profile } = useMyProfile();
   const unit: PreferredUnit = (profile?.preferred_unit as PreferredUnit) ?? 'kg';
 
   // Fetch existing logs

@@ -11,7 +11,7 @@ import { useMyProgram } from '@/hooks/use-my-program';
 
 export default function ClientProgram() {
   const { t } = useTranslation();
-  const { data: profile, isLoading: profileLoading, error: profileError } = useMyProfile();
+  const { profile, isLoading: profileLoading, error: profileError } = useMyProfile();
   const { data: program, isLoading: programLoading, error: programError } = useMyProgram(profile?.program_id);
 
   const isLoading = profileLoading || (profile?.program_id && programLoading);

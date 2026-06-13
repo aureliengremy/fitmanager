@@ -116,7 +116,7 @@ export default function ClientToday() {
   const { t, i18n } = useTranslation();
   const { data, isLoading, error, hasProgram } = useTodaysSession();
   const { data: upcomingSessions, isLoading: upcomingLoading, error: upcomingError } = useUpcomingSessions();
-  const { data: profile } = useMyProfile();
+  const { profile } = useMyProfile();
 
   // Fetch logs to check if today's session is completed
   const sessionId = data?.session?.id;
