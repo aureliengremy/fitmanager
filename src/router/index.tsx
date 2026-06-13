@@ -25,6 +25,8 @@ const Invite = lazy(() => import('@/pages/auth/Invite'));
 const ResetPassword = lazy(() => import('@/pages/auth/ResetPassword'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 const Prototypes = lazy(() => import('@/pages/Prototypes'));
+// POC (throwaway, feature/musclewiki-poc) — isolated, no DB dependency.
+const MuscleWikiPoc = lazy(() => import('@/poc/musclewiki/MuscleWikiPoc'));
 
 // Coach pages
 const CoachDashboard = lazy(() => import('@/pages/coach/Dashboard'));
@@ -66,6 +68,14 @@ export const router = createBrowserRouter([
         element: (
           <LazyPage>
             <Prototypes />
+          </LazyPage>
+        ),
+      },
+      {
+        path: '/poc/musclewiki',
+        element: (
+          <LazyPage>
+            <MuscleWikiPoc />
           </LazyPage>
         ),
       },
