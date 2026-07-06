@@ -74,6 +74,8 @@ export default function Invite() {
           toast.error(t('errors.emailExists'));
         } else if (err.message === 'ACCOUNT_LINK_FAILED') {
           toast.error(t('invite.errors.linkFailed'));
+        } else if (err.message === 'INVITATION_EXPIRED') {
+          toast.error(t('errors.invitationExpired'));
         } else {
           toast.error(t('invite.errors.generic'));
         }
