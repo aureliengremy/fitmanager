@@ -43,6 +43,13 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        // Design prototypes & POC pages: reachable on demand, never precached.
+        globIgnores: [
+          '**/Prototypes-*.js',
+          '**/DashboardPro-*.js',
+          '**/DarkCharcoal-*.js',
+          '**/MuscleWikiPoc-*.js',
+        ],
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/^\/api/],
       },
@@ -54,6 +61,16 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+    },
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-data': ['@supabase/supabase-js', '@tanstack/react-query'],
+        },
+      },
     },
   },
 })

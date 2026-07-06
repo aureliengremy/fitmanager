@@ -1,12 +1,13 @@
 // Prototypes Page - Design exploration and inspiration
 // This page showcases the validated designs for FitManager v2
 
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { LoadingSpinner } from '@/components/ui/loading-spinner';
 
-// Import prototype components
-import DashboardPro from './prototypes/DashboardPro';
-import DarkCharcoal from './prototypes/DarkCharcoal';
+// Lazy so the design prototypes never enter the main bundle.
+const DashboardPro = lazy(() => import('./prototypes/DashboardPro'));
+const DarkCharcoal = lazy(() => import('./prototypes/DarkCharcoal'));
 
 export default function Prototypes() {
   const [activeTab, setActiveTab] = useState('1');
@@ -38,7 +39,9 @@ export default function Prototypes() {
           {prototypes.map((p) => (
             <TabsContent key={p.id} value={p.id} className="mt-0">
               <div className="border rounded-lg min-h-[600px] bg-background">
-                <p.component />
+                <Suspense fallback={<LoadingSpinner />}>
+                  <p.component />
+                </Suspense>
               </div>
             </TabsContent>
           ))}
