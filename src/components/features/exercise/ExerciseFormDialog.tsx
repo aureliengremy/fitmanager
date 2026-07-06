@@ -19,9 +19,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { Exercise } from '@/types/database';
-
-const MUSCLE_GROUPS = ['chest', 'back', 'shoulders', 'arms', 'core', 'legs', 'full_body'] as const;
-const DIFFICULTIES = ['beginner', 'intermediate', 'advanced'] as const;
+import { MUSCLE_GROUPS, DIFFICULTIES } from '@/lib/exercise-constants';
 
 const exerciseFormSchema = z.object({
   name_en: z.string().min(1, 'exercises.form.errors.nameEnRequired'),

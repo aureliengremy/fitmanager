@@ -8,13 +8,13 @@ import { Dumbbell } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import type { Exercise } from '@/types/database';
+import {
+  MUSCLE_GROUPS as VALID_MUSCLE_GROUPS,
+  DIFFICULTIES as VALID_DIFFICULTIES,
+  EQUIPMENT_SLUGS as VALID_EQUIPMENT,
+} from '@/lib/exercise-constants';
 
 const IMG_BASE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises';
-
-// Valid muscle groups from database schema
-const VALID_MUSCLE_GROUPS = ['chest', 'back', 'shoulders', 'arms', 'core', 'legs', 'full_body'] as const;
-const VALID_DIFFICULTIES = ['beginner', 'intermediate', 'advanced'] as const;
-const VALID_EQUIPMENT = ['body_only', 'kettlebell', 'pull_up_bar', 'resistance_band', 'dumbbell', 'barbell', 'bench', 'rings', 'parallettes', 'jump_rope', 'medicine_ball', 'trx'] as const;
 
 interface ExerciseCardProps {
   exercise: Exercise;
