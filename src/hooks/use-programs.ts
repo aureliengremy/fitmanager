@@ -84,6 +84,8 @@ export function useCreateProgram() {
   });
 }
 
+// Read path intentionally has no coach_id filter: clients may read programs
+// assigned to them. RLS is the authorization boundary for reads.
 async function fetchProgram(id: string): Promise<Program | null> {
   const { data, error } = await supabase
     .from('programs')
@@ -123,20 +125,32 @@ interface UpdateProgramInput {
   description?: string | null;
 }
 
+// Exported for testing — scoped on coach_id as defense-in-depth on top of RLS.
+export async function updateProgramForCoach(
+  programId: string,
+  coachId: string,
+  data: UpdateProgramInput
+) {
+  const { data: program, error } = await supabase
+    .from('programs')
+    .update(data)
+    .eq('id', programId)
+    .eq('coach_id', coachId)
+    .select()
+    .single();
+
+  if (error) throw error;
+  return program;
+}
+
 export function useUpdateProgram(programId: string) {
   const queryClient = useQueryClient();
+  const { user } = useAuth();
 
   return useMutation({
     mutationFn: async (data: UpdateProgramInput) => {
-      const { data: program, error } = await supabase
-        .from('programs')
-        .update(data)
-        .eq('id', programId)
-        .select()
-        .single();
-
-      if (error) throw error;
-      return program;
+      if (!user?.id) throw new Error('NOT_AUTHENTICATED');
+      return updateProgramForCoach(programId, user.id, data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.programs.detail(programId) });
