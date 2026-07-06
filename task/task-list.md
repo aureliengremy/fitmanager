@@ -30,6 +30,7 @@
 ## À faire
 
 - [ ] **Exécuter migration** : `00012_exercise_images_extended.sql` (+22 mappings d'images)
+- [ ] **Exécuter migration** : `00013_invitation_token_unique.sql` (unique partial index on invitation_token)
 - [ ] **Vidéos exercices** : uploader des vidéos réelles (Supabase Storage ou CDN)
 - [ ] **Images manquantes** : 50 exercices restants sans illustration (pas d'équivalent fidèle dans free-exercise-db — nécessiterait une source d'images dédiée)
 - [ ] **Tests Phase 3** : couverture des nouveaux composants (ExerciseFormDialog, ReportDialog, EquipmentFilter)
