@@ -22,6 +22,17 @@ export interface AuthContextType {
 
 export const AuthContext = createContext<AuthContextType | null>(null);
 
+// The supabase-api-get runtime cache is keyed by URL only — purge it on
+// sign-out so one user's data can never be served to the next.
+export async function purgeApiCache() {
+  if (typeof caches === 'undefined') return; // jsdom / older browsers
+  try {
+    await caches.delete('supabase-api-get');
+  } catch {
+    // best-effort: a failed purge must never block sign-out
+  }
+}
+
 interface AuthProviderProps {
   children: React.ReactNode;
 }
@@ -72,6 +83,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
         setUser(session?.user ?? null);
         setUserRole(extractRole(session?.user ?? null));
         setIsLoading(false);
+
+        if (event === 'SIGNED_OUT') {
+          void purgeApiCache();
+        }
       }
     );
 
@@ -124,6 +139,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setIsAuthenticating(true);
     try {
       const { error } = await supabase.auth.signOut();
+      await purgeApiCache();
       return { error };
     } finally {
       setIsAuthenticating(false);
