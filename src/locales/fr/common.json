@@ -343,7 +343,10 @@
     "completeAnyway": "Terminer quand même",
     "goBack": "Retour",
     "errors": {
-      "loadFailed": "Échec du chargement de l'entraînement"
+      "loadFailed": "Échec du chargement de l'entraînement",
+      "logFailed": "Impossible d'enregistrer la série. Vérifiez votre connexion et réessayez.",
+      "updateFailed": "Impossible de modifier la série. Réessayez.",
+      "deleteFailed": "Impossible de supprimer la série. Réessayez."
     }
   },
   "sessionSummary": {

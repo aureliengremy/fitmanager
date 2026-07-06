@@ -6,6 +6,7 @@
 import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
@@ -150,6 +151,7 @@ export default function ActiveWorkout() {
       }
     } catch (error) {
       console.error('Failed to log set:', error);
+      toast.error(t('activeWorkout.errors.logFailed'));
     }
   };
 
@@ -173,6 +175,7 @@ export default function ActiveWorkout() {
       setEditingLog(null);
     } catch (error) {
       console.error('Failed to update log:', error);
+      toast.error(t('activeWorkout.errors.updateFailed'));
     }
   };
 
@@ -185,6 +188,7 @@ export default function ActiveWorkout() {
       setEditingLog(null);
     } catch (error) {
       console.error('Failed to delete log:', error);
+      toast.error(t('activeWorkout.errors.deleteFailed'));
     }
   };
 

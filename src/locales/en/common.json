@@ -343,7 +343,10 @@
     "completeAnyway": "Complete Anyway",
     "goBack": "Go Back",
     "errors": {
-      "loadFailed": "Failed to load workout"
+      "loadFailed": "Failed to load workout",
+      "logFailed": "Could not save the set. Check your connection and try again.",
+      "updateFailed": "Could not update the set. Please try again.",
+      "deleteFailed": "Could not delete the set. Please try again."
     }
   },
   "sessionSummary": {
