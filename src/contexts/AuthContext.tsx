@@ -4,6 +4,7 @@
 import { createContext, useEffect, useState, useCallback } from 'react';
 import type { Session, User, AuthError } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
+import { purgeApiCache } from '@/lib/purge-api-cache';
 
 export type UserRole = 'coach' | 'client' | null;
 
@@ -21,17 +22,6 @@ export interface AuthContextType {
 }
 
 export const AuthContext = createContext<AuthContextType | null>(null);
-
-// The supabase-api-get runtime cache is keyed by URL only — purge it on
-// sign-out so one user's data can never be served to the next.
-export async function purgeApiCache() {
-  if (typeof caches === 'undefined') return; // jsdom / older browsers
-  try {
-    await caches.delete('supabase-api-get');
-  } catch {
-    // best-effort: a failed purge must never block sign-out
-  }
-}
 
 interface AuthProviderProps {
   children: React.ReactNode;

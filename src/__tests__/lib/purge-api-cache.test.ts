@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { purgeApiCache } from '@/contexts/AuthContext'
+import { purgeApiCache } from '@/lib/purge-api-cache'
 
 describe('purgeApiCache', () => {
   const originalCaches = globalThis.caches
